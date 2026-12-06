@@ -1,0 +1,1100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Bundle Value Calculator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+
+:root {
+  --bg: #f4f6f4;
+  --surface: #ffffff;
+  --surface-2: #edf1ed;
+  --ink: #1b2420;
+  --ink-soft: #45544b;
+  --ink-faint: #71816f;
+  --line: #d7ded7;
+  --accent: #0d7a4e;
+  --accent-strong: #095c3a;
+  --accent-soft: #e1f2e8;
+  --warn: #a3540a;
+  --warn-soft: #fbeedc;
+  --bad: #b3261e;
+  --bad-soft: #fbe7e4;
+  --radius: 12px;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111613;
+    --surface: #1a201c;
+    --surface-2: #232a25;
+    --ink: #e8ede9;
+    --ink-soft: #b2c0b6;
+    --ink-faint: #84948a;
+    --line: #323b35;
+    --accent: #3ecf8e;
+    --accent-strong: #6fe3ab;
+    --accent-soft: #163527;
+    --warn: #f0a35e;
+    --warn-soft: #3a2a17;
+    --bad: #f28b82;
+    --bad-soft: #3a201d;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Manrope", system-ui, sans-serif;
+  line-height: 1.55;
+}
+.wrap { max-width: 780px; margin: 0 auto; padding: 22px 16px 56px; }
+
+header.page-head { margin-bottom: 18px; }
+header.page-head h1 { font-size: clamp(26px, 6vw, 36px); font-weight: 800; margin: 0 0 6px; letter-spacing: -0.01em; }
+header.page-head h1 .gem { color: var(--accent); }
+header.page-head p { margin: 0; color: var(--ink-soft); font-size: 15.5px; max-width: 38em; }
+
+.stack { display: grid; gap: 16px; }
+
+section.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+}
+section.card > h2 {
+  font-size: 17px; font-weight: 800; margin: 0 0 4px;
+  display: flex; align-items: center; gap: 10px;
+}
+.step-badge {
+  font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .05em;
+  color: var(--accent-strong); background: var(--accent-soft);
+  border-radius: 6px; padding: 3px 8px; flex: none;
+}
+section.card > p.hint { margin: 0 0 14px; font-size: 13.5px; color: var(--ink-soft); }
+
+label.field { display: block; font-size: 13px; font-weight: 700; color: var(--ink-soft); margin-bottom: 12px; }
+label.field:last-child { margin-bottom: 0; }
+input[type="text"], input[type="number"] {
+  width: 100%; margin-top: 5px;
+  font: inherit; font-size: 16px; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+  padding: 10px 12px; min-height: 44px;
+}
+input:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: var(--accent); }
+input[type="number"]::-webkit-outer-spin-button, input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+
+/* Currency toggle */
+.currency-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
+.currency-row .cur-label-text { font-size: 13px; font-weight: 700; color: var(--ink-soft); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; }
+.seg button {
+  appearance: none; border: 0; background: var(--surface-2); color: var(--ink-soft);
+  font: inherit; font-weight: 700; font-size: 15px; padding: 10px 24px; cursor: pointer; min-height: 44px;
+}
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+@media (prefers-color-scheme: dark) { .seg button[aria-pressed="true"] { color: #0b1512; } }
+
+.big-price label.field { font-size: 14px; color: var(--ink); margin-bottom: 0; }
+.big-price input { font-size: 24px; font-weight: 800; font-family: var(--mono); padding: 12px 14px; }
+
+/* Baseline box */
+.baseline {
+  margin-top: 16px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px;
+}
+.baseline .b-title { font-size: 13px; font-weight: 800; color: var(--ink); margin: 0 0 2px; }
+.baseline .b-sub { font-size: 13px; color: var(--ink-soft); margin: 0 0 10px; }
+.baseline .b-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.baseline .b-eq { font-size: 15px; font-weight: 700; }
+.baseline input {
+  width: 130px; margin-top: 0; font-family: var(--mono); font-size: 19px; font-weight: 700;
+  text-align: right; background: var(--surface);
+}
+.baseline .b-note { font-size: 12.5px; color: var(--ink-faint); margin: 10px 0 0; line-height: 1.6; }
+.baseline .b-note.sale {
+  font-size: 13.5px; font-weight: 600; color: var(--warn);
+  background: var(--warn-soft); border: 1px solid var(--warn);
+  border-radius: 8px; padding: 9px 11px; margin-top: 12px;
+}
+.sale-tag {
+  font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .05em;
+  color: var(--warn); background: var(--warn-soft); border: 1px solid var(--warn);
+  border-radius: 6px; padding: 3px 8px; white-space: nowrap;
+}
+.baseline .b-asof { font-size: 12.5px; font-weight: 700; color: var(--ink-soft); margin: 12px 0 0; }
+.pack-helper { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); }
+.pack-helper .ph-title { font-size: 13px; font-weight: 700; color: var(--ink); margin: 0 0 8px; }
+.pack-helper .ph-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+.pack-helper label { font-size: 12px; font-weight: 700; color: var(--ink-soft); }
+.pack-helper input { width: 130px; margin-top: 4px; font-family: var(--mono); font-size: 16px; background: var(--surface); }
+.pack-helper .ph-out { font-size: 13px; font-weight: 700; color: var(--accent-strong); margin: 8px 0 0; min-height: 1.2em; }
+
+/* Item rows */
+.items-head, .item-row {
+  display: grid; grid-template-columns: minmax(0,1.2fr) minmax(150px,1fr) minmax(105px,.7fr) minmax(80px,.65fr) 40px; gap: 10px; align-items: center;
+}
+.items-head { font-size: 12px; font-weight: 700; color: var(--ink-faint); padding: 0 2px 6px; }
+.items-head .h-num { text-align: right; }
+.item-row { margin-bottom: 10px; }
+.item-row input { margin-top: 0; }
+.item-row .f-name { min-height: 50px; }
+.item-row .f-qty {
+  font-family: var(--mono); font-size: 21px; font-weight: 700; text-align: right; min-height: 56px; padding: 10px 12px;
+  background: var(--accent-soft); border: 1.5px solid var(--accent);
+}
+.item-row .f-qty::placeholder { font-size: 13px; font-weight: 500; color: var(--ink-faint); font-family: "Manrope", sans-serif; }
+.item-row .f-per { font-family: var(--mono); font-size: 15px; text-align: right; min-height: 50px; }
+.item-row .sub { font-family: var(--mono); font-size: 14px; text-align: right; color: var(--ink-soft); white-space: nowrap; }
+.row-del {
+  appearance: none; border: 1px solid var(--line); background: var(--surface);
+  color: var(--ink-faint); border-radius: 8px; width: 40px; height: 40px;
+  font-size: 17px; cursor: pointer; line-height: 1;
+}
+.row-del:hover { color: var(--bad); border-color: var(--bad); }
+@media (max-width: 560px) {
+  .items-head { display: none; }
+  .item-row { grid-template-columns: minmax(0,1fr) 40px; grid-template-areas: "name del" "nums nums" "sub sub"; row-gap: 10px;
+    border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+  .item-row .f-name { grid-area: name; }
+  .item-row .row-del { grid-area: del; }
+  .item-row .nums { grid-area: nums; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .item-row .nums label { font-size: 12px; font-weight: 700; color: var(--ink-soft); display: block; }
+  .item-row .nums label span { display: block; margin-bottom: 2px; }
+  .item-row .f-qty { font-size: 23px; min-height: 60px; }
+  .item-row .sub { grid-area: sub; text-align: left; }
+  .item-row .sub::before { content: "= "; }
+}
+@media (min-width: 561px) {
+  .item-row .nums { display: contents; }
+  .item-row .nums label { display: block; min-width: 0; }
+  .item-row .nums label span { display: none; }
+}
+
+.btn {
+  appearance: none; border: 1px solid var(--line); background: var(--surface);
+  color: var(--ink); font: inherit; font-weight: 700; font-size: 14.5px;
+  border-radius: 8px; padding: 10px 16px; cursor: pointer; min-height: 44px;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent-strong); }
+.btn.ghost { border-style: dashed; color: var(--ink-soft); font-weight: 500; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.primary:hover { background: var(--accent-strong); border-color: var(--accent-strong); color: #fff; }
+@media (prefers-color-scheme: dark) { .btn.primary, .btn.primary:hover { color: #0b1512; } }
+.try-note { font-size: 13px; color: var(--ink-soft); align-self: center; }
+.qty-warn { font-size: 12.5px; font-weight: 600; color: var(--warn); margin: -2px 0 10px; }
+.no-rate-note { font-size: 12.5px; font-weight: 600; color: var(--warn); margin: -2px 0 10px; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.quick-add { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.quick-add span { font-size: 12.5px; color: var(--ink-faint); align-self: center; width: 100%; }
+.quick-add button {
+  appearance: none; border: 1px dashed var(--line); background: transparent; color: var(--ink-soft);
+  font: inherit; font-size: 13.5px; font-weight: 600; border-radius: 999px; padding: 7px 15px; cursor: pointer; min-height: 38px;
+}
+.quick-add button:hover { border-color: var(--accent); color: var(--accent-strong); }
+
+.example-note {
+  font-size: 12.5px; color: var(--warn); background: var(--warn-soft);
+  border-radius: 8px; padding: 8px 12px; margin-bottom: 14px;
+}
+
+/* Verdict */
+.base-line { font-size: 13px; color: var(--ink-soft); line-height: 1.55; }
+.base-line b { color: var(--ink); font-family: var(--mono); }
+.verdict .v-cardhead {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--line);
+}
+.verdict .v-tool { font-size: 13.5px; font-weight: 800; color: var(--ink); }
+.verdict .v-asof { font-size: 12px; font-weight: 600; color: var(--ink-soft); white-space: nowrap; }
+.verdict .v-foot { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+.verdict {
+  border-radius: 10px; padding: 16px 18px; margin-bottom: 14px;
+  background: var(--accent-soft); border: 1px solid var(--line);
+}
+.verdict.warn { background: var(--warn-soft); }
+.verdict.bad { background: var(--bad-soft); }
+.verdict.none { background: var(--surface-2); }
+.verdict .v-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.verdict .v-label { font-size: 13px; font-weight: 800; letter-spacing: .03em; color: var(--ink-soft); text-transform: uppercase; }
+.custom-badge {
+  font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .05em;
+  color: var(--warn); background: var(--warn-soft); border: 1px solid var(--warn);
+  border-radius: 6px; padding: 3px 8px; white-space: nowrap; text-transform: uppercase;
+}
+.verdict .v-big { font-size: clamp(26px, 6vw, 34px); font-weight: 800; line-height: 1.25; margin: 2px 0 4px; }
+.verdict p { margin: 0; font-size: 14px; color: var(--ink-soft); }
+.verdict.none .v-big { font-size: 19px; color: var(--ink-soft); }
+
+.coverage-line { font-size: 13px; color: var(--ink-soft); margin: 4px 0 0; }
+.coverage-line b { color: var(--ink); }
+
+.tiers { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 14px; }
+.tier {
+  border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; background: var(--surface);
+}
+.tier .t-label { font-size: 12.5px; font-weight: 800; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .03em; }
+.tier .t-sub { font-size: 12.5px; color: var(--ink-faint); margin-top: 2px; }
+.tier.primary { border: 1.5px solid var(--accent); background: var(--accent-soft); }
+.tier.primary .t-pct { font-family: var(--mono); font-size: clamp(44px, 11vw, 60px); font-weight: 700; line-height: 1.1; }
+.tier.primary .t-sub { color: var(--ink-soft); }
+.tier.secondary .t-pct { font-family: var(--mono); font-size: clamp(22px, 5vw, 28px); font-weight: 700; line-height: 1.15; color: var(--ink-soft); }
+
+table.breakdown { width: 100%; border-collapse: collapse; font-size: 14px; }
+table.breakdown th, table.breakdown td { padding: 8px 4px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.breakdown thead th { font-size: 12px; color: var(--ink-faint); text-align: right; font-weight: 700; }
+table.breakdown thead th:first-child { text-align: left; }
+table.breakdown td { text-align: right; font-family: var(--mono); white-space: nowrap; }
+table.breakdown td:first-child { text-align: left; font-family: "Manrope", sans-serif; white-space: normal; }
+table.breakdown tr.total td { font-weight: 700; border-bottom: 0; }
+table.breakdown tr.subtotal td { color: var(--ink-soft); }
+.empty-note { font-size: 13.5px; color: var(--ink-faint); padding: 6px 0 2px; }
+
+/* Conversion table */
+.rates-head, .rate-row { display: grid; grid-template-columns: minmax(0,1fr) minmax(110px,.55fr) minmax(0,1.2fr) 40px; gap: 10px; align-items: center; }
+.rates-head { font-size: 12px; font-weight: 700; color: var(--ink-faint); padding: 0 2px 6px; }
+.rates-head .h-num { text-align: right; }
+.rate-row { margin-bottom: 10px; }
+.rate-row input { margin-top: 0; }
+.rate-row .r-name { min-height: 46px; }
+.rate-row .r-per { font-family: var(--mono); font-size: 15px; text-align: right; min-height: 46px; }
+.rate-row .r-note { font-size: 13px; min-height: 46px; color: var(--ink-soft); }
+textarea.r-note {
+  width: 100%; margin-top: 0; font: inherit; line-height: 1.45;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+  padding: 10px 12px; resize: vertical;
+}
+textarea.r-note:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: var(--accent); }
+.r-note-wrap { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
+.r-note-wrap .r-note { width: 100%; }
+.conf-tag {
+  font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  border: 1px solid var(--line); border-radius: 5px; padding: 2px 7px; white-space: nowrap;
+  color: var(--ink-soft); background: var(--surface-2);
+}
+.conf-tag.conf-shop { color: var(--accent-strong); background: var(--accent-soft); border-color: var(--accent); }
+.conf-tag.conf-rough { color: var(--warn); background: var(--warn-soft); border-color: var(--warn); }
+@media (max-width: 560px) {
+  .rates-head { display: none; }
+  .rate-row { grid-template-columns: minmax(0,1fr) 40px; grid-template-areas: "name del" "per per" "note note";
+    border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+  .rate-row .r-name { grid-area: name; }
+  .rate-row .r-per { grid-area: per; }
+  .rate-row .r-note-wrap { grid-area: note; }
+  .rate-row .row-del { grid-area: del; }
+}
+
+/* FAQ */
+.faq-item h3 { font-size: 15px; font-weight: 800; margin: 16px 0 4px; }
+.faq-item:first-of-type h3 { margin-top: 4px; }
+.faq-item p { margin: 0; font-size: 14px; color: var(--ink-soft); }
+
+footer.note { margin-top: 20px; font-size: 12.5px; color: var(--ink-faint); line-height: 1.6; }
+
+/* Mobile mini verdict bar (narrow screens only) */
+#mini-bar { display: none; }
+@media (max-width: 640px) {
+  .wrap { padding-bottom: 120px; }
+  #mini-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+    width: 100%; text-align: left; cursor: pointer;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background: var(--surface); border: 0; border-top: 1px solid var(--line);
+    box-shadow: 0 -4px 18px rgba(0, 0, 0, .10);
+    font: inherit; color: var(--ink);
+  }
+  #mini-bar .mb-pct { font-family: var(--mono); font-weight: 700; font-size: 15.5px; white-space: nowrap; }
+  #mini-bar .mb-pct.neutral { font-family: "Manrope", sans-serif; font-weight: 600; color: var(--ink-soft); }
+  #mini-bar .mb-label { font-weight: 800; font-size: 14.5px; text-align: right; }
+  #mini-bar .mb-label.good { color: var(--accent-strong); }
+  #mini-bar .mb-label.warn { color: var(--warn); }
+  #mini-bar .mb-label.bad { color: var(--bad); }
+  #mini-bar .mb-arrow { color: var(--ink-faint); font-weight: 700; flex: none; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="page-head">
+  <h1>Bundle Value <span class="gem">Calculator</span></h1>
+  <p>Is that shop bundle actually a good deal? Enter the price and what's inside — this compares it against the regular emerald pack rate.</p>
+</header>
+
+<div class="stack">
+
+<!-- STEP 1 -->
+<section class="card" aria-labelledby="h-step1">
+  <h2 id="h-step1"><span class="step-badge">STEP 1</span>Price</h2>
+  <p class="hint">Pick your currency and type the bundle's price, exactly as shown in the shop.</p>
+
+  <div class="currency-row">
+    <span class="cur-label-text">Currency:</span>
+    <div class="seg" role="group" aria-label="Currency">
+      <button type="button" id="cur-usd" aria-pressed="true">USD ($)</button>
+      <button type="button" id="cur-jpy" aria-pressed="false">JPY (¥)</button>
+      <button type="button" id="cur-eur" aria-pressed="false">EUR (€)</button>
+    </div>
+  </div>
+
+  <div class="example-note" id="example-note">The numbers below are an <b>example</b>. Just type over them — or hit “Clear” in Step 2 — and enter your own bundle.</div>
+
+  <div class="big-price">
+    <label class="field">Bundle price (<span class="cur-symbol">$</span>)
+      <input type="number" id="bundle-price" inputmode="decimal" min="0" step="any" />
+    </label>
+  </div>
+
+  <div class="baseline">
+    <p class="b-title">Baseline — what emeralds normally cost</p>
+    <p class="b-sub">Everything is compared against this one number. <b>You can change it to match your own shop's prices.</b></p>
+    <div class="b-row">
+      <span class="b-eq">1,000 emeralds = <span class="cur-symbol">$</span></span>
+      <input type="number" id="baseline" inputmode="decimal" min="0" step="any" aria-label="Price of 1,000 emeralds" />
+      <span class="sale-tag" id="sale-tag">×4 SALE RATE</span>
+    </div>
+    <p class="b-note" id="baseline-note"></p>
+    <p class="b-asof">Rates &amp; prices as of Dec 2026 — prices change, check your shop.</p>
+    <div class="pack-helper">
+      <p class="ph-title">Not sure of your rate? Work it out from a pack in your shop:</p>
+      <div class="ph-row">
+        <label>Pack price (<span class="cur-symbol">$</span>)<input type="number" id="pack-price" inputmode="decimal" min="0" step="any" /></label>
+        <label>Emeralds in that pack<input type="number" id="pack-em" inputmode="numeric" min="0" step="any" /></label>
+        <button type="button" class="btn" id="pack-apply">Use this rate</button>
+      </div>
+      <p class="ph-out" id="pack-out"></p>
+    </div>
+  </div>
+
+  <div class="btn-row" style="margin-top:14px">
+    <button type="button" class="btn primary" id="try-example">Try an example</button>
+    <span class="try-note">Fills in a real shop offer (¥3,750) and shows its verdict below.</span>
+  </div>
+</section>
+
+<!-- STEP 2 -->
+<section class="card" aria-labelledby="h-step2">
+  <h2 id="h-step2"><span class="step-badge">STEP 2</span>What's inside</h2>
+  <p class="hint">Tap a button to add an item, then type how many you get. Quantities can be pasted with commas (e.g. 2,000,000). The “value each” column is filled in from the conversion table below — items not in the table count as 0 unless you type a value.</p>
+
+  <div class="quick-add" id="quick-add">
+    <span>Tap to add:</span>
+  </div>
+
+  <div class="items-head" aria-hidden="true">
+    <span>Item</span><span class="h-num">Quantity</span><span class="h-num">Value each (emeralds)</span><span style="text-align:right">Worth</span><span></span>
+  </div>
+  <div id="items"></div>
+  <div class="btn-row">
+    <button type="button" class="btn" id="add-row">+ Add custom item</button>
+    <button type="button" class="btn ghost" id="clear-btn">Clear</button>
+    <button type="button" class="btn ghost" id="undo-clear" style="display:none">Undo clear</button>
+  </div>
+</section>
+
+<!-- STEP 3 -->
+<section class="card" aria-labelledby="h-step3">
+  <h2 id="h-step3"><span class="step-badge">STEP 3</span>Verdict</h2>
+
+  <div class="verdict none" id="verdict">
+    <div class="v-cardhead">
+      <span class="v-tool">Bundle Value Calculator</span>
+      <span class="v-asof">Rates as of Dec 2026</span>
+    </div>
+    <div class="v-head">
+      <div class="v-label">Verdict</div>
+      <span class="custom-badge" id="custom-badge" style="display:none">Custom rates</span>
+    </div>
+    <div class="v-big" id="verdict-big">…</div>
+    <p id="verdict-sub"></p>
+    <div class="v-foot">
+      <div class="base-line" id="base-line">Baseline: …</div>
+      <p class="coverage-line" id="coverage-line" style="display:none"></p>
+    </div>
+  </div>
+
+  <div class="tiers">
+    <div class="tier primary">
+      <div class="t-label">Emeralds only</div>
+      <div class="t-pct" id="pct-em">—</div>
+      <div class="t-sub">The hard number: just the emeralds in the bundle vs. its price. 100% = same as buying the regular pack.</div>
+    </div>
+    <div class="tier secondary">
+      <div class="t-label">Including items (estimate)</div>
+      <div class="t-pct" id="pct-all">—</div>
+      <div class="t-sub">Estimate only: everything in the bundle, with other items converted to emerald value using the rates below. Only as solid as those rates.</div>
+    </div>
+  </div>
+
+  <div id="breakdown-wrap">
+    <table class="breakdown" id="breakdown" aria-label="Breakdown">
+      <thead><tr><th>Item</th><th>Qty</th><th>Each</th><th>Worth (emeralds)</th></tr></thead>
+      <tbody id="breakdown-body"></tbody>
+    </table>
+    <p class="empty-note" id="breakdown-empty" style="display:none">Add the bundle's contents in Step 2 to see the breakdown.</p>
+  </div>
+</section>
+
+<!-- Conversion table -->
+<section class="card" aria-labelledby="h-rates">
+  <h2 id="h-rates"><span class="step-badge">RATES</span>Conversion table</h2>
+  <p class="hint">How much each item is worth, in emeralds. Used for the “Including items” number above. You can edit any rate — the basis for each default is noted next to it, and each rate is tagged by how solid it is: shop price, estimate, or rough estimate.</p>
+  <div class="rates-head" aria-hidden="true">
+    <span>Item</span><span class="h-num">1 item = emeralds</span><span>Basis / note</span><span></span>
+  </div>
+  <div id="rates"></div>
+  <div class="btn-row">
+    <button type="button" class="btn" id="add-rate">+ Add rate</button>
+    <button type="button" class="btn ghost" id="reset-rates">Reset rates to defaults</button>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="card" aria-labelledby="h-faq">
+  <h2 id="h-faq"><span class="step-badge">FAQ</span>Common questions</h2>
+  <div class="faq-item">
+    <h3>Why are there two percentages?</h3>
+    <p>“Emeralds only” counts just the emeralds in the bundle — no estimates involved, so it's the hard number. “Including items” also converts the other contents into emerald value using the rates above; that's an estimate, so it's shown second and smaller. If the two disagree, trust the first one.</p>
+  </div>
+  <div class="faq-item">
+    <h3>Why does the answer change with currency?</h3>
+    <p>The game sets its prices separately for each currency and region — they aren't converted at the market exchange rate, and sale or VIP conditions differ too. So the same bundle can honestly score differently in dollars and in yen. For an exact answer, set the baseline in Step 1 to your own shop's pack price.</p>
+  </div>
+  <div class="faq-item">
+    <h3>What do the verdict labels mean?</h3>
+    <p>They come from the two percentages. <b>Great deal</b>: everything together is worth at least 130% of the price, and the bundle includes emeralds. <b>Fair — solid value</b>: the emeralds alone already cover the full price (100%+). <b>Only if you need the items</b>: the total lands between 85% and 100%, or only the converted items push it past 100% — worth it only if you'll actually use them. A bundle with no emeralds at all also lands here, because its verdict rests entirely on estimated rates. <b>Not worth it</b>: under 85%.</p>
+  </div>
+  <div class="faq-item">
+    <h3>Where do the item rates come from?</h3>
+    <p>Where an item has a real in-game shop price, the rate uses it (the Summoning Circle, skin stone chests, the resource store). The rest are estimates worked out from real offers and other in-game shops. Each rate's basis is written next to it in the table above, with a tag showing how solid it is — and you can change any rate.</p>
+  </div>
+</section>
+
+</div>
+
+<footer class="note">Rates marked “estimate” are approximations, not official prices — treat the “Including items” percentage as a guide. The “Emeralds only” percentage doesn't depend on any estimates.<br><br>Also try: <a href="https://irisfanclub.github.io/">Will You Finish Your Realm Before You Die?</a> — the Realm time calculator by the same author.<br><br>Made by <a href="https://www.youtube.com/@irisfanclub" target="_blank" rel="noopener">Iris Fan Club</a>. If this tool helped, you can support the author: enter the creator code <b>IRISFC777</b> at checkout on Hero Wars Hub. The price stays the same for you, and the author earns a small reward from purchases made with the code.<br><br>Unofficial fan tool. Not affiliated with Nexters or Hero Wars.</footer>
+</div>
+
+<button type="button" id="mini-bar" aria-label="Jump to the verdict in Step 3">
+  <span class="mb-pct neutral" id="mb-pct">Enter price &amp; contents</span>
+  <span class="mb-label" id="mb-label"></span>
+  <span class="mb-arrow" aria-hidden="true">↓</span>
+</button>
+
+<script>
+(function () {
+"use strict";
+
+var BASELINE_DEFAULTS = { USD: "0.76", JPY: "511", EUR: "0.68" };
+var BASELINE_NOTES = {
+  USD: "USD baseline uses ×4 SALE prices (per HW Simulator, incl. VIP bonus) — verdicts will look strict. If you buy emeralds at regular prices, enter your own pack rate above.",
+  JPY: "Default basis: the Hero Wars Hub's best pack, ¥22,500 = 44,000 emeralds (¥511 per 1,000). If your shop shows a different best pack, replace it with your own.",
+  EUR: "EUR baseline uses ×4 SALE prices (per HW Simulator, incl. VIP bonus) — verdicts will look strict. If you buy emeralds at regular prices, enter your own pack rate above."
+};
+var SYMBOL = { USD: "$", JPY: "¥", EUR: "€" };
+
+var state = {
+  currency: "USD",
+  baseline: { USD: BASELINE_DEFAULTS.USD, JPY: BASELINE_DEFAULTS.JPY, EUR: BASELINE_DEFAULTS.EUR },
+  bundlePrice: { USD: "4.99", JPY: "", EUR: "" },
+  items: [
+    { name: "Emeralds", qty: 6500, per: 1 },
+    { name: "Gold", qty: 2000000, per: 0.000233 }
+  ],
+  isExample: true,
+  rates: [
+    { name: "Rune Stones", per: 0.0595, note: "Estimate — chained from the Grand Arena Shop (2,100 stones = 1,250 GA coins)", conf: "Rough estimate" },
+    { name: "Rune Spheres", per: 0.543, note: "Estimate — backed out from a real shop offer", conf: "Rough estimate" },
+    { name: "Skin Stones", per: 1, note: "Large Skin Stone Chest: 150 emeralds = 150 stones", conf: "Shop price" },
+    { name: "Summoning Spheres", per: 130, note: "Summoning Circle: 50 summons = 6,500 emeralds", conf: "Shop price" },
+    { name: "Gold", per: 0.000233, note: "Resource store: 15,000,000 gold = 3,500 emeralds (cheapest rate)", conf: "Estimate" },
+    { name: "Energy", per: 0.78, note: "Resource store price, converted at the JPY baseline", conf: "Estimate" },
+    { name: "Bottled Energy", per: 300, note: "Sold in the shop for 300 emeralds", conf: "Shop price" }
+  ]
+};
+var DEFAULT_RATES = JSON.parse(JSON.stringify(state.rates));
+
+var QUICK = ["Emeralds", "Rune Stones", "Rune Spheres", "Skin Stones", "Summoning Spheres", "Gold", "Energy", "Bottled Energy"];
+
+var el = {
+  curUsd: document.getElementById("cur-usd"),
+  curJpy: document.getElementById("cur-jpy"),
+  curEur: document.getElementById("cur-eur"),
+  bundlePrice: document.getElementById("bundle-price"),
+  baseline: document.getElementById("baseline"),
+  baselineNote: document.getElementById("baseline-note"),
+  exampleNote: document.getElementById("example-note"),
+  quickAdd: document.getElementById("quick-add"),
+  items: document.getElementById("items"),
+  rates: document.getElementById("rates"),
+  addRow: document.getElementById("add-row"),
+  addRate: document.getElementById("add-rate"),
+  clearBtn: document.getElementById("clear-btn"),
+  undoClear: document.getElementById("undo-clear"),
+  packPrice: document.getElementById("pack-price"),
+  packEm: document.getElementById("pack-em"),
+  packApply: document.getElementById("pack-apply"),
+  packOut: document.getElementById("pack-out"),
+  resetRates: document.getElementById("reset-rates"),
+  tryExample: document.getElementById("try-example"),
+  baseLine: document.getElementById("base-line"),
+  verdict: document.getElementById("verdict"),
+  verdictBig: document.getElementById("verdict-big"),
+  verdictSub: document.getElementById("verdict-sub"),
+  customBadge: document.getElementById("custom-badge"),
+  coverageLine: document.getElementById("coverage-line"),
+  pctEm: document.getElementById("pct-em"),
+  pctAll: document.getElementById("pct-all"),
+  breakdownBody: document.getElementById("breakdown-body"),
+  breakdownEmpty: document.getElementById("breakdown-empty"),
+  breakdown: document.getElementById("breakdown"),
+  miniBar: document.getElementById("mini-bar"),
+  mbPct: document.getElementById("mb-pct"),
+  mbLabel: document.getElementById("mb-label")
+};
+
+el.miniBar.addEventListener("click", function () {
+  el.verdict.scrollIntoView({ behavior: "smooth", block: "center" });
+});
+
+function num(v) {
+  if (typeof v === "string") {
+    v = v.replace(/[,\s]/g, "").replace(/[０-９]/g, function (s) { return String.fromCharCode(s.charCodeAt(0) - 0xFEE0); }).replace(/．/g, ".");
+  }
+  if (typeof v === "string" && v !== "" && !/^-?(\d+\.?\d*|\.\d+)$/.test(v)) return NaN;
+  var n = parseFloat(v);
+  return isFinite(n) ? n : NaN;
+}
+function fmtInt(n) { return Math.round(n).toLocaleString("en-US"); }
+function fmtQty(v) {
+  var n = num(v);
+  if (!isFinite(n)) return (v === "" || v == null) ? "" : String(v);
+  return Number.isInteger(n) ? fmtInt(n) : String(n);
+}
+function fmtEm(n) {
+  if (!isFinite(n)) return "—";
+  if (Number.isInteger(n) || Math.abs(n) >= 100) return fmtInt(n);
+  return (Math.round(n * 10) / 10).toLocaleString("en-US");
+}
+function fmtMoney(cur, n) {
+  if (cur === "JPY") return "¥" + fmtInt(n);
+  return SYMBOL[cur] + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+function fmtPct(ratio) {
+  if (!isFinite(ratio)) return "—";
+  return Math.round(ratio * 100).toLocaleString("en-US") + "%";
+}
+function normName(s) { return (s || "").trim().toLowerCase(); }
+function isEmeralds(name) { return normName(name) === "emeralds" || normName(name) === "emerald"; }
+// Loose key: ignores case, extra spaces, punctuation, and a trailing "s" on
+// each word, so "Rune Stone", "rune  stones" and "Rune Stones" all match.
+function normKey(s) {
+  return normName(s).replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim()
+    .split(" ").map(function (w) { return w.replace(/s$/, ""); }).join(" ");
+}
+function namesMatch(a, b) {
+  if (!normName(a) || !normName(b)) return false;
+  return normName(a) === normName(b) || normKey(a) === normKey(b);
+}
+
+function rateFor(name) {
+  if (isEmeralds(name)) return 1;
+  if (!normName(name)) return NaN;
+  for (var i = 0; i < state.rates.length; i++) {
+    if (namesMatch(state.rates[i].name, name)) {
+      var p = num(state.rates[i].per);
+      if (isFinite(p)) return p;
+    }
+  }
+  return NaN;
+}
+function ratesAreCustom() {
+  if (state.rates.length !== DEFAULT_RATES.length) return true;
+  for (var i = 0; i < DEFAULT_RATES.length; i++) {
+    var d = DEFAULT_RATES[i], found = null;
+    for (var j = 0; j < state.rates.length; j++) {
+      if (normName(state.rates[j].name) === normName(d.name)) { found = state.rates[j]; break; }
+    }
+    if (!found) return true;
+    var a = num(found.per), b = num(d.per);
+    if (isFinite(a) !== isFinite(b)) return true;
+    if (isFinite(a) && Math.abs(a - b) > 1e-12) return true;
+  }
+  return false;
+}
+function rowSubtotal(it) {
+  var q = num(it.qty), p = num(it.per);
+  if (!isFinite(q) || !isFinite(p)) return NaN;
+  return q * p;
+}
+function markCustom() {
+  if (state.isExample) { state.isExample = false; el.exampleNote.style.display = "none"; }
+}
+
+/* ---------- Quick add ---------- */
+QUICK.forEach(function (nm) {
+  var b = document.createElement("button");
+  b.type = "button";
+  b.textContent = "+ " + nm;
+  b.addEventListener("click", function () {
+    var rp = rateFor(nm);
+    state.items.push({ name: nm, qty: "", per: isFinite(rp) ? rp : "" });
+    markCustom();
+    buildItems(); render();
+    var qtys = el.items.querySelectorAll(".f-qty");
+    if (qtys.length) qtys[qtys.length - 1].focus();
+  });
+  el.quickAdd.appendChild(b);
+});
+
+/* ---------- Item rows ---------- */
+function buildItems() {
+  el.items.innerHTML = "";
+  state.items.forEach(function (item, idx) {
+    var row = document.createElement("div");
+    row.className = "item-row";
+
+    var nameIn = document.createElement("input");
+    nameIn.type = "text"; nameIn.className = "f-name";
+    nameIn.value = item.name; nameIn.placeholder = "Item name";
+    nameIn.setAttribute("aria-label", "Item name");
+    nameIn.addEventListener("input", function () {
+      var oldRp = rateFor(item.name);
+      item.name = nameIn.value;
+      var rp = rateFor(item.name);
+      if (isFinite(rp) && num(item.per) !== rp) { item.per = rp; perIn.value = rp; }
+      else if (!isFinite(rp) && isFinite(oldRp) && num(item.per) === oldRp) { item.per = ""; perIn.value = ""; }
+      markCustom(); render();
+    });
+
+    var nums = document.createElement("div");
+    nums.className = "nums";
+
+    var qtyWrap = document.createElement("label");
+    var qtySpan = document.createElement("span"); qtySpan.textContent = "Quantity";
+    var qtyIn = document.createElement("input");
+    qtyIn.type = "text"; qtyIn.className = "f-qty"; qtyIn.inputMode = "numeric";
+    qtyIn.placeholder = "e.g. 2,000,000";
+    qtyIn.value = item.qty === "" ? "" : fmtQty(item.qty);
+    qtyIn.setAttribute("aria-label", "Quantity");
+    qtyIn.addEventListener("input", function () { item.qty = qtyIn.value; markCustom(); render(); });
+    qtyIn.addEventListener("focus", function () { var n = num(item.qty); if (isFinite(n)) qtyIn.value = String(n); });
+    qtyIn.addEventListener("blur", function () { if (qtyIn.value.trim() !== "") qtyIn.value = fmtQty(qtyIn.value); });
+    qtyWrap.appendChild(qtySpan); qtyWrap.appendChild(qtyIn);
+
+    var perWrap = document.createElement("label");
+    var perSpan = document.createElement("span"); perSpan.textContent = "Value each (emeralds)";
+    var perIn = document.createElement("input");
+    perIn.type = "text"; perIn.className = "f-per"; perIn.inputMode = "decimal";
+    perIn.value = item.per === "" ? "" : item.per;
+    perIn.setAttribute("aria-label", "Emerald value per item");
+    perIn.addEventListener("input", function () { item.per = perIn.value; markCustom(); render(); });
+    perWrap.appendChild(perSpan); perWrap.appendChild(perIn);
+
+    nums.appendChild(qtyWrap); nums.appendChild(perWrap);
+
+    var sub = document.createElement("div");
+    sub.className = "sub"; sub.dataset.sub = idx; sub.textContent = "—";
+
+    var del = document.createElement("button");
+    del.type = "button"; del.className = "row-del"; del.textContent = "×";
+    del.setAttribute("aria-label", "Remove this row");
+    del.addEventListener("click", function () {
+      state.items.splice(idx, 1);
+      if (state.items.length === 0) state.items.push({ name: "", qty: "", per: "" });
+      markCustom(); buildItems(); render();
+    });
+
+    row.appendChild(nameIn); row.appendChild(nums); row.appendChild(sub); row.appendChild(del);
+    el.items.appendChild(row);
+
+    var warn = document.createElement("div");
+    warn.className = "qty-warn"; warn.dataset.warn = idx; warn.style.display = "none";
+    warn.textContent = "Check this number? Quantities this large are unusual — a digit may have slipped in.";
+    el.items.appendChild(warn);
+
+    var neg = document.createElement("div");
+    neg.className = "qty-warn"; neg.dataset.neg = idx; neg.style.display = "none";
+    neg.textContent = "Negative values don't count — this row is ignored until the quantity and value are 0 or more.";
+    el.items.appendChild(neg);
+
+    var noRate = document.createElement("div");
+    noRate.className = "no-rate-note"; noRate.dataset.norate = idx; noRate.style.display = "none";
+    noRate.textContent = "No rate for this item — it counts as 0 in the verdict. Add a rate in the conversion table below, or type a “value each” yourself.";
+    el.items.appendChild(noRate);
+  });
+}
+
+/* ---------- Conversion table ---------- */
+function buildRates() {
+  el.rates.innerHTML = "";
+  state.rates.forEach(function (r, idx) {
+    var row = document.createElement("div");
+    row.className = "rate-row";
+
+    var nameIn = document.createElement("input");
+    nameIn.type = "text"; nameIn.className = "r-name";
+    nameIn.value = r.name; nameIn.placeholder = "Item name";
+    nameIn.setAttribute("aria-label", "Rate item name");
+    nameIn.addEventListener("input", function () { r.name = nameIn.value; syncRateToItems(r); render(); });
+
+    var perIn = document.createElement("input");
+    perIn.type = "text"; perIn.className = "r-per"; perIn.inputMode = "decimal";
+    perIn.value = r.per === "" ? "" : r.per;
+    perIn.setAttribute("aria-label", "Emeralds per item");
+    perIn.addEventListener("input", function () { r.per = perIn.value; syncRateToItems(r); render(); });
+
+    var noteIn = document.createElement("textarea");
+    noteIn.className = "r-note"; noteIn.rows = 2;
+    noteIn.value = r.note || ""; noteIn.placeholder = "Basis / note";
+    noteIn.setAttribute("aria-label", "Basis or note");
+    noteIn.addEventListener("input", function () { r.note = noteIn.value; });
+
+    var noteWrap = document.createElement("div");
+    noteWrap.className = "r-note-wrap";
+    if (r.conf) {
+      var tag = document.createElement("span");
+      tag.className = "conf-tag" + (r.conf === "Shop price" ? " conf-shop" : r.conf === "Rough estimate" ? " conf-rough" : "");
+      tag.textContent = r.conf;
+      noteWrap.appendChild(tag);
+    }
+    noteWrap.appendChild(noteIn);
+
+    var del = document.createElement("button");
+    del.type = "button"; del.className = "row-del"; del.textContent = "×";
+    del.setAttribute("aria-label", "Remove this rate");
+    del.addEventListener("click", function () { state.rates.splice(idx, 1); buildRates(); render(); });
+
+    row.appendChild(nameIn); row.appendChild(perIn); row.appendChild(noteWrap); row.appendChild(del);
+    el.rates.appendChild(row);
+  });
+}
+function syncRateToItems(r) {
+  var p = num(r.per);
+  if (!isFinite(p) || !normName(r.name)) return;
+  var changed = false;
+  state.items.forEach(function (it) {
+    if (namesMatch(it.name, r.name) && num(it.per) !== p) { it.per = p; changed = true; }
+  });
+  if (changed) buildItems();
+}
+el.addRate.addEventListener("click", function () {
+  state.rates.push({ name: "", per: "", note: "" });
+  buildRates(); render();
+});
+
+/* ---------- Currency & inputs ---------- */
+function loadCurrencyFields() {
+  var c = state.currency;
+  el.bundlePrice.value = state.bundlePrice[c];
+  el.baseline.value = state.baseline[c];
+  el.curUsd.setAttribute("aria-pressed", c === "USD" ? "true" : "false");
+  el.curJpy.setAttribute("aria-pressed", c === "JPY" ? "true" : "false");
+  el.curEur.setAttribute("aria-pressed", c === "EUR" ? "true" : "false");
+  var syms = document.querySelectorAll(".cur-symbol");
+  for (var i = 0; i < syms.length; i++) syms[i].textContent = SYMBOL[c];
+  el.baselineNote.textContent = BASELINE_NOTES[c];
+  el.baselineNote.className = "b-note" + (c === "USD" || c === "EUR" ? " sale" : "");
+  document.getElementById("sale-tag").style.display = (c === "USD" || c === "EUR") ? "" : "none";
+  el.bundlePrice.placeholder = c === "JPY" ? "e.g. 750" : "e.g. 4.99";
+  updatePackOut();
+}
+function setCurrency(c) {
+  if (c === state.currency) return;
+  state.bundlePrice[state.currency] = el.bundlePrice.value;
+  state.baseline[state.currency] = el.baseline.value;
+  state.currency = c;
+  loadCurrencyFields();
+  render();
+}
+el.curUsd.addEventListener("click", function () { setCurrency("USD"); });
+el.curJpy.addEventListener("click", function () { setCurrency("JPY"); });
+el.curEur.addEventListener("click", function () { setCurrency("EUR"); });
+el.bundlePrice.addEventListener("input", function () { state.bundlePrice[state.currency] = el.bundlePrice.value; markCustom(); render(); });
+el.baseline.addEventListener("input", function () { state.baseline[state.currency] = el.baseline.value; render(); });
+
+/* Baseline helper: derive the per-1,000 rate from a real pack (price ÷ emeralds) */
+function packRate() {
+  var p = num(el.packPrice.value), e = num(el.packEm.value);
+  if (isFinite(p) && p > 0 && isFinite(e) && e > 0) return p * 1000 / e;
+  return NaN;
+}
+function updatePackOut() {
+  var r = packRate();
+  el.packOut.textContent = isFinite(r)
+    ? "→ That pack works out to 1,000 emeralds = " + fmtMoney(state.currency, state.currency === "JPY" ? Math.round(r) : Math.round(r * 100) / 100) + "."
+    : "";
+}
+el.packPrice.addEventListener("input", updatePackOut);
+el.packEm.addEventListener("input", updatePackOut);
+el.packApply.addEventListener("click", function () {
+  var r = packRate();
+  if (!isFinite(r)) { el.packOut.textContent = "Enter both the pack price and how many emeralds it gives."; return; }
+  var v = state.currency === "JPY" ? String(Math.round(r)) : String(Math.round(r * 100) / 100);
+  state.baseline[state.currency] = v;
+  el.baseline.value = v;
+  render();
+});
+
+/* Reset the conversion table to the shipped defaults */
+el.resetRates.addEventListener("click", function () {
+  state.rates = JSON.parse(JSON.stringify(DEFAULT_RATES));
+  state.items.forEach(function (it) {
+    var rp = rateFor(it.name);
+    if (isFinite(rp)) it.per = rp;
+  });
+  buildRates(); buildItems(); render();
+});
+el.addRow.addEventListener("click", function () {
+  state.items.push({ name: "", qty: "", per: "" });
+  markCustom(); buildItems(); render();
+  var inputs = el.items.querySelectorAll(".f-name");
+  if (inputs.length) inputs[inputs.length - 1].focus();
+});
+var clearSnapshot = null;
+el.clearBtn.addEventListener("click", function () {
+  clearSnapshot = {
+    bundlePrice: { USD: state.bundlePrice.USD, JPY: state.bundlePrice.JPY, EUR: state.bundlePrice.EUR },
+    items: state.items.map(function (it) { return { name: it.name, qty: it.qty, per: it.per }; }),
+    isExample: state.isExample
+  };
+  state.bundlePrice = { USD: "", JPY: "", EUR: "" };
+  state.items = [{ name: "", qty: "", per: "" }];
+  state.isExample = false;
+  el.exampleNote.style.display = "none";
+  el.undoClear.style.display = "";
+  loadCurrencyFields(); buildItems(); render();
+  el.bundlePrice.focus();
+});
+el.undoClear.addEventListener("click", function () {
+  if (!clearSnapshot) return;
+  state.bundlePrice = { USD: clearSnapshot.bundlePrice.USD, JPY: clearSnapshot.bundlePrice.JPY, EUR: clearSnapshot.bundlePrice.EUR };
+  state.items = clearSnapshot.items.map(function (it) { return { name: it.name, qty: it.qty, per: it.per }; });
+  state.isExample = clearSnapshot.isExample;
+  el.exampleNote.style.display = state.isExample ? "" : "none";
+  clearSnapshot = null;
+  el.undoClear.style.display = "none";
+  loadCurrencyFields(); buildItems(); render();
+});
+el.tryExample.addEventListener("click", function () {
+  // Real shop offer (Courage Runes): ¥3,750 for Emeralds 5,600 + Rune Stones 20,000 + Rune Spheres 1,000
+  state.bundlePrice[state.currency] = el.bundlePrice.value;
+  state.baseline[state.currency] = el.baseline.value;
+  state.currency = "JPY";
+  state.bundlePrice.JPY = "3750";
+  state.items = [
+    { name: "Emeralds", qty: 5600, per: 1 },
+    { name: "Rune Stones", qty: 20000, per: 0.0595 },
+    { name: "Rune Spheres", qty: 1000, per: 0.543 }
+  ];
+  state.isExample = true;
+  el.exampleNote.style.display = "";
+  loadCurrencyFields(); buildItems(); render();
+  el.verdict.scrollIntoView({ behavior: "smooth", block: "center" });
+});
+
+/* ---------- Verdict ---------- */
+function verdictFor(ratioAll, ratioEm, hasItems, emOnly) {
+  // "Great deal" needs real emeralds in the bundle — a verdict resting only
+  // on estimated item rates is capped at "Only if you need the items".
+  if (ratioAll >= 1.3 && emOnly > 0) return { label: "Great deal", cls: "" };
+  if (ratioEm >= 1) return { label: "Fair — solid value", cls: "" };
+  if (hasItems && ratioAll >= 1) return { label: "Only if you need the items", cls: "warn" };
+  if (ratioAll >= 0.85) return { label: "Only if you need the items", cls: "warn" };
+  return { label: "Not worth it", cls: "bad" };
+}
+
+function render() {
+  var c = state.currency;
+  var price = num(state.bundlePrice[c]);
+  var base = num(state.baseline[c]); // price of 1,000 emeralds
+
+  // Row subtotals
+  var subs = el.items.querySelectorAll("[data-sub]");
+  state.items.forEach(function (it, i) {
+    if (!subs[i]) return;
+    var s = rowSubtotal(it);
+    var nq = num(it.qty), np = num(it.per);
+    subs[i].textContent = ((isFinite(nq) && nq < 0) || (isFinite(np) && np < 0)) ? "ignored" : (isFinite(s) ? fmtEm(s) : "—");
+  });
+
+  // Oversized-quantity warnings (advisory only — never blocks input)
+  var warns = el.items.querySelectorAll("[data-warn]");
+  state.items.forEach(function (it, i) {
+    if (!warns[i]) return;
+    var q = num(it.qty);
+    warns[i].style.display = (isFinite(q) && q >= 1000000) ? "" : "none";
+  });
+
+  // Negative quantity/value rows: flagged and ignored (never counted)
+  var negs = el.items.querySelectorAll("[data-neg]");
+  state.items.forEach(function (it, i) {
+    if (!negs[i]) return;
+    var q = num(it.qty), p = num(it.per);
+    negs[i].style.display = ((isFinite(q) && q < 0) || (isFinite(p) && p < 0)) ? "" : "none";
+  });
+
+  // Rows with contents but no rate: flag them instead of silently valuing 0
+  var noRates = el.items.querySelectorAll("[data-norate]");
+  state.items.forEach(function (it, i) {
+    if (!noRates[i]) return;
+    var q = num(it.qty);
+    noRates[i].style.display = (it.name.trim() && isFinite(q) && q > 0 && !isFinite(num(it.per))) ? "" : "none";
+  });
+
+  // Totals
+  var emOnly = 0, total = 0, anyRow = false;
+  state.items.forEach(function (it) {
+    var s = rowSubtotal(it);
+    if (isFinite(s) && s > 0) {
+      anyRow = true;
+      total += s;
+      if (isEmeralds(it.name)) emOnly += s;
+    }
+  });
+  var itemValue = total - emOnly;
+
+  // Baseline line (always visible on the verdict card)
+  if (isFinite(base) && base > 0) {
+    el.baseLine.innerHTML = "Baseline: <b>1,000 emeralds = " + fmtMoney(c, base) + "</b>" + (c === "USD" || c === "EUR" ? " <b>(sale rate — ×4 sale + VIP bonus)</b>" : "") + " — change it in Step 1 to match your shop's prices.";
+  } else {
+    el.baseLine.innerHTML = "Baseline: <b>not set</b> — enter the price of 1,000 emeralds in Step 1.";
+  }
+
+  // Price expressed in emeralds at the baseline
+  var priceInEm = (isFinite(price) && price > 0 && isFinite(base) && base > 0) ? price * 1000 / base : NaN;
+  var ratioEm = isFinite(priceInEm) && emOnly > 0 ? emOnly / priceInEm : NaN;
+  var ratioAll = isFinite(priceInEm) && total > 0 ? total / priceInEm : NaN;
+
+  el.pctEm.textContent = fmtPct(ratioEm);
+  el.pctAll.textContent = fmtPct(ratioAll);
+
+  // Coverage: how many entered item types have a rate and were valued
+  var covTotal = 0, covValued = 0;
+  state.items.forEach(function (it) {
+    if (!it.name.trim()) return;
+    covTotal++;
+    if (isFinite(num(it.per)) && num(it.per) >= 0 && !(num(it.qty) < 0)) covValued++;
+  });
+  if (covTotal > 0) {
+    el.coverageLine.innerHTML = "Valued <b>" + covValued + " of " + covTotal + "</b> items — unvalued items counted as 0.";
+    el.coverageLine.style.display = "";
+  } else {
+    el.coverageLine.style.display = "none";
+  }
+
+  // Tamper badge: shown whenever any conversion rate differs from the defaults
+  el.customBadge.style.display = ratesAreCustom() ? "" : "none";
+
+  // Verdict
+  el.verdict.className = "verdict";
+  var miniLabel = "", miniCls = "";
+  if (isFinite(ratioAll)) {
+    var v = verdictFor(ratioAll, ratioEm, itemValue > 0, emOnly);
+    el.verdict.className = "verdict " + v.cls;
+    el.verdictBig.textContent = v.label;
+    miniLabel = v.label;
+    miniCls = v.cls || "good";
+    var worthTxt = "The contents are worth about " + fmtMoney(c, total * base / 1000) + " at the baseline rate, for a " + fmtMoney(c, price) + " bundle.";
+    if (emOnly === 0) {
+      el.verdictSub.textContent = worthTxt + " There are no emeralds in this bundle, so this verdict rests entirely on the estimated item rates.";
+    } else if (itemValue > 0) {
+      el.verdictSub.textContent = worthTxt + " Emeralds alone cover " + fmtPct(ratioEm) + " of the price; the rest depends on the item conversion rates.";
+    } else {
+      el.verdictSub.textContent = worthTxt;
+    }
+  } else if (isFinite(price) && price > 0 && !(total > 0)) {
+    el.verdict.className = "verdict none";
+    var hasContents = state.items.some(function (it) { return it.name.trim() && isFinite(num(it.qty)); });
+    if (hasContents) {
+      el.verdictBig.textContent = "The contents are valued at 0 emeralds.";
+      el.verdictSub.textContent = "The price is in, but every “value each” comes to 0 — check the rates in Step 2 and the conversion table.";
+    } else {
+      el.verdictBig.textContent = "Add the bundle contents first.";
+      el.verdictSub.textContent = "The price is in — add what's inside the bundle in Step 2 to get a verdict.";
+    }
+  } else {
+    el.verdict.className = "verdict none";
+    el.verdictBig.textContent = "Fill in the price and contents to get a verdict";
+    var missing = [];
+    if (!(isFinite(price) && price > 0)) missing.push("the bundle price");
+    if (!(total > 0)) missing.push("the contents");
+    if (!(isFinite(base) && base > 0)) missing.push("the baseline");
+    el.verdictSub.textContent = missing.length ? "Still needed: " + missing.join(", ") + "." : "";
+  }
+
+  // Mini verdict bar (mobile only; hidden by CSS on wider screens)
+  if (miniLabel) {
+    el.mbPct.textContent = "Emeralds only " + fmtPct(ratioEm);
+    el.mbPct.className = "mb-pct";
+    el.mbLabel.textContent = miniLabel;
+    el.mbLabel.className = "mb-label " + miniCls;
+  } else {
+    el.mbPct.textContent = "Enter price & contents";
+    el.mbPct.className = "mb-pct neutral";
+    el.mbLabel.textContent = "";
+    el.mbLabel.className = "mb-label";
+  }
+
+  // Breakdown table
+  el.breakdownBody.innerHTML = "";
+  var shown = 0;
+  state.items.forEach(function (it) {
+    var s = rowSubtotal(it);
+    var q = num(it.qty);
+    if (!it.name.trim() || !isFinite(q)) return;
+    shown++;
+    var tr = document.createElement("tr");
+    var cells = ((isFinite(q) && q < 0) || (isFinite(num(it.per)) && num(it.per) < 0))
+      ? [it.name.trim(), fmtQty(it.qty), String(num(it.per)), "ignored (negative value)"]
+      : isFinite(s)
+      ? [it.name.trim(), fmtQty(it.qty), String(num(it.per)), fmtEm(s)]
+      : [it.name.trim(), fmtQty(it.qty), "—", "not valued (counts as 0)"];
+    cells.forEach(function (txt) {
+      var td = document.createElement("td");
+      td.textContent = txt;
+      tr.appendChild(td);
+    });
+    el.breakdownBody.appendChild(tr);
+  });
+  function totalRow(label, value, cls) {
+    var tr = document.createElement("tr");
+    tr.className = cls;
+    var td1 = document.createElement("td"); td1.textContent = label;
+    var td2 = document.createElement("td"); td2.colSpan = 3; td2.textContent = value;
+    tr.appendChild(td1); tr.appendChild(td2);
+    el.breakdownBody.appendChild(tr);
+  }
+  if (shown > 0) {
+    if (itemValue > 0) totalRow("Emeralds only", fmtEm(emOnly), "subtotal");
+    totalRow("Total value", fmtEm(total) + " emeralds", "total");
+    if (isFinite(priceInEm)) totalRow("Bundle price at baseline", "= " + fmtEm(priceInEm) + " emeralds", "subtotal");
+  }
+  el.breakdown.style.display = shown > 0 ? "" : "none";
+  el.breakdownEmpty.style.display = shown > 0 ? "none" : "";
+}
+
+loadCurrencyFields();
+buildItems();
+buildRates();
+render();
+})();
+</script>
+</body>
+</html>
