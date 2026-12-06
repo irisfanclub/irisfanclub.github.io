@@ -489,7 +489,6 @@ en:{
   days:function(d){return d;},
   scSmall:function(age,real,wood){return "Finishing age: "+age+" · Honest math: "+real+" · Wood needed: "+wood;},
   creator:"Enjoyed this? You can support the creator: enter the creator code <b>IRISFC777</b> at checkout on Hero Wars Hub.",
-  bundle:"Spending on bundles? Check if they are worth it first: <a href=\"https://irisfanclub.github.io/bundle-value-calculator.html\" target=\"_blank\" rel=\"noopener\">Bundle Value Calculator</a>",
   yt:"I also make Hero Wars gag shorts on YouTube: <a href=\"https://www.youtube.com/@irisfanclub\" target=\"_blank\" rel=\"noopener\"><svg width='20' height='14' viewBox='0 0 28 20' style='vertical-align:-2px;margin-right:5px'><rect width='28' height='20' rx='5' fill='#FF0033'/><path d='M11 5 L20 10 L11 15 Z' fill='#fff'/></svg><b>Iris Fan Club</b></a>",
   src:"Fan-made and unofficial. Calculated from Ravenhold's Realm ladder data (ravenhold.app/realm) and the Lions Den Sentinels table. Not affiliated with the game's developers.",
   unitDays:"days", unitMonths:"months", unitYears:"years",
@@ -607,7 +606,6 @@ ja:{
   days:function(d){return d;},
   scSmall:function(age,real,wood){return "完走時 "+age+"歳 ・ 真面目計算 "+real+" ・ 木材 "+wood;},
   creator:"このツールが気に入ったら、作者を応援できます。Hero Wars Hubでのお買い物の際、精算時にクリエイターコード <b>IRISFC777</b> を入力してください。",
-  bundle:"バンドルを買う前に：<a href=\"https://irisfanclub.github.io/bundle-value-calculator-jp.html\" target=\"_blank\" rel=\"noopener\">バンドルお得度テンプレ</a>で、お得かどうか先にチェック",
   yt:"YouTubeでヒーローウォーズのギャグShortsもやってます：<a href=\"https://www.youtube.com/@irisfanclub\" target=\"_blank\" rel=\"noopener\"><svg width='20' height='14' viewBox='0 0 28 20' style='vertical-align:-2px;margin-right:5px'><rect width='28' height='20' rx='5' fill='#FF0033'/><path d='M11 5 L20 10 L11 15 Z' fill='#fff'/></svg><b>Iris Fan Club</b></a>",
   src:"ファンメイド・非公式ツール。RavenholdのRealmラダーデータ（ravenhold.app/realm）と Lions Den のセンチネル表をもとに計算しています。ゲーム運営とは関係ありません。",
   unitDays:"日", unitMonths:"ヶ月", unitYears:"年",
@@ -725,7 +723,6 @@ de:{
   days:function(d){return d;},
   scSmall:function(age,real,wood){return "Alter bei Fertigstellung: "+age+" Jahre · Ehrliche Rechnung: "+real+" · Benötigtes Holz: "+wood;},
   creator:"Hat dir das gefallen? Du kannst den Creator unterstützen: Gib den Creator-Code <b>IRISFC777</b> an der Kasse im Hero Wars Hub ein.",
-  bundle:"Bundles kaufen? Erst prüfen, ob sie sich lohnen: <a href=\"https://irisfanclub.github.io/bundle-value-calculator.html\" target=\"_blank\" rel=\"noopener\">Bundle Value Calculator</a>",
   yt:"Ich mache auch Hero-Wars-Gag-Shorts auf YouTube: <a href=\"https://www.youtube.com/@irisfanclub\" target=\"_blank\" rel=\"noopener\"><svg width='20' height='14' viewBox='0 0 28 20' style='vertical-align:-2px;margin-right:5px'><rect width='28' height='20' rx='5' fill='#FF0033'/><path d='M11 5 L20 10 L11 15 Z' fill='#fff'/></svg><b>Iris Fan Club</b></a>",
   src:"Fan-made und inoffiziell. Berechnet aus Ravenholds Fortschrittsdaten zum Realm (ravenhold.app/realm) und der Lions-Den-Wächter-Tabelle. Nicht mit den Entwicklern des Spiels verbunden.",
   unitDays:"Tage", unitMonths:"Monate", unitYears:"Jahre",
@@ -843,7 +840,6 @@ ru:{
   days:function(d){return d;},
   scSmall:function(age,real,wood){var n=parseInt(String(age).replace(/[^\d]/g,""),10)||0;var x=Math.abs(n)%100,b=x%10;var w=(x>10&&x<20)?"лет":(b>1&&b<5)?"года":(b===1)?"год":"лет";return "Возраст при завершении: "+age+" "+w+" · Честный расчёт: "+real+" · Нужно дерева: "+wood;},
   creator:"Понравилось? Ты можешь поддержать автора: введи код создателя <b>IRISFC777</b> при оформлении заказа в Hero Wars Hub.",
-  bundle:"Покупаете наборы? Сначала проверьте, стоят ли они того: <a href=\"https://irisfanclub.github.io/bundle-value-calculator.html\" target=\"_blank\" rel=\"noopener\">Bundle Value Calculator</a>",
   yt:"Я также делаю гэговые Shorts по Hero Wars на YouTube: <a href=\"https://www.youtube.com/@irisfanclub\" target=\"_blank\" rel=\"noopener\"><svg width='20' height='14' viewBox='0 0 28 20' style='vertical-align:-2px;margin-right:5px'><rect width='28' height='20' rx='5' fill='#FF0033'/><path d='M11 5 L20 10 L11 15 Z' fill='#fff'/></svg><b>Iris Fan Club</b></a>",
   src:"Фанатский и неофициальный инструмент. Рассчитано по данным прогресса Realm от Ravenhold (ravenhold.app/realm) и таблице Стражей Lions Den. Не связан с разработчиками игры.",
   unitDays:"дней", unitMonths:"мес.", unitYears:"лет",
@@ -1161,7 +1157,7 @@ function renderStatic(){
   $("fanmade").textContent=t.fanmade; $("title").textContent=t.title; $("subtitle").textContent=t.subtitle;
   $("backBtn").textContent=t.back; $("againBtn").textContent=t.again;
   $("srcnote").innerHTML=t.src;
-  $("promo").innerHTML=t.yt+"<br>"+t.creator+"<br>"+t.bundle;
+  $("promo").innerHTML=t.yt+"<br>"+t.creator;
   $("copyBtn").textContent=t.copyBtn; $("shareBtn").textContent=t.shareBtn; $("saveImgBtn").textContent=t.saveImgBtn;
   $("shareBtn").classList.toggle("hidden", !navigator.share);
   $("rcardBrand").innerHTML=t.title+'<br><a href="https://irisfanclub.github.io/" target="_blank" rel="noopener\">https://irisfanclub.github.io/</a>';
