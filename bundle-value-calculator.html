@@ -525,12 +525,13 @@ var state = {
     { name: "Summoning Spheres", per: 130, note: "Summoning Circle: 50 summons = 6,500 emeralds", conf: "Shop price" },
     { name: "Gold", per: 0.000233, note: "Resource store: 15,000,000 gold = 3,500 emeralds (cheapest rate)", conf: "Estimate" },
     { name: "Energy", per: 0.78, note: "Resource store price, converted at the JPY baseline", conf: "Estimate" },
-    { name: "Bottled Energy", per: 300, note: "Sold in the shop for 300 emeralds", conf: "Shop price" }
+    { name: "Bottled Energy", per: 300, note: "Sold in the shop for 300 emeralds", conf: "Shop price" },
+    { name: "Meta Cubes", per: 2, note: "Talisman reroll: 100 Meta Cubes = 200 emeralds", conf: "Shop price" }
   ]
 };
 var DEFAULT_RATES = JSON.parse(JSON.stringify(state.rates));
 
-var QUICK = ["Emeralds", "Rune Stones", "Rune Spheres", "Skin Stones", "Summoning Spheres", "Gold", "Energy", "Bottled Energy"];
+var QUICK = ["Emeralds", "Rune Stones", "Rune Spheres", "Skin Stones", "Summoning Spheres", "Gold", "Energy", "Bottled Energy", "Meta Cubes"];
 
 var el = {
   curUsd: document.getElementById("cur-usd"),
