@@ -267,7 +267,7 @@ table.breakdown tr.subtotal td { color: var(--ink-soft); }
 .empty-note { font-size: 13.5px; color: var(--ink-faint); padding: 6px 0 2px; }
 
 /* Conversion table */
-.rates-head, .rate-row { display: grid; grid-template-columns: minmax(0,1fr) minmax(110px,.55fr) minmax(0,1.2fr) 40px; gap: 10px; align-items: center; }
+.rates-head, .rate-row { display: grid; grid-template-columns: minmax(0,1fr) minmax(110px,.55fr) 40px; gap: 10px; align-items: center; }
 .rates-head { font-size: 12px; font-weight: 700; color: var(--ink-faint); padding: 0 2px 6px; }
 .rates-head .h-num { text-align: right; }
 .rate-row { margin-bottom: 10px; }
@@ -292,7 +292,7 @@ textarea.r-note:focus { outline: 2px solid var(--accent); outline-offset: 0; bor
 .conf-tag.conf-rough { color: var(--warn); background: var(--warn-soft); border-color: var(--warn); }
 @media (max-width: 560px) {
   .rates-head { display: none; }
-  .rate-row { grid-template-columns: minmax(0,1fr) 40px; grid-template-areas: "name del" "per per" "note note";
+  .rate-row { grid-template-columns: minmax(0,1fr) 40px; grid-template-areas: "name del" "per per";
     border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
   .rate-row .r-name { grid-area: name; }
   .rate-row .r-per { grid-area: per; }
@@ -454,9 +454,9 @@ footer.note { margin-top: 20px; font-size: 12.5px; color: var(--ink-faint); line
 <!-- Conversion table -->
 <section class="card" aria-labelledby="h-rates">
   <h2 id="h-rates"><span class="step-badge">RATES</span>Conversion table</h2>
-  <p class="hint">How much each item is worth, in emeralds. Used for the “Including items” number above. You can edit any rate — the basis for each default is noted next to it, and each rate is tagged by how solid it is: shop price, estimate, or rough estimate.</p>
+  <p class="hint">How much each item is worth, in emeralds. Used for the “Including items” number above. You can edit any rate.</p>
   <div class="rates-head" aria-hidden="true">
-    <span>Item</span><span class="h-num">1 item = emeralds</span><span>Basis / note</span><span></span>
+    <span>Item</span><span class="h-num">1 item = emeralds</span><span></span>
   </div>
   <div id="rates"></div>
   <div class="btn-row">
@@ -482,13 +482,13 @@ footer.note { margin-top: 20px; font-size: 12.5px; color: var(--ink-faint); line
   </div>
   <div class="faq-item">
     <h3>Where do the item rates come from?</h3>
-    <p>Where an item has a real in-game shop price, the rate uses it (the Summoning Circle, skin stone chests, the resource store). The rest are estimates worked out from real offers and other in-game shops. Each rate's basis is written next to it in the table above, with a tag showing how solid it is — and you can change any rate.</p>
+    <p>Rates &amp; prices as of Dec 2026. If your shop's prices change, you can edit any rate in the table above to match.</p>
   </div>
 </section>
 
 </div>
 
-<footer class="note">Rates marked “estimate” are approximations, not official prices — treat the “Including items” percentage as a guide. The “Emeralds only” percentage doesn't depend on any estimates.<br><br>Made by <a href="https://www.youtube.com/@irisfanclub" target="_blank" rel="noopener">Iris Fan Club</a>. If this tool helped, you can support the author: enter the creator code <b>IRISFC777</b> at checkout on Hero Wars Hub. The price stays the same for you, and the author earns a small reward from purchases made with the code.<br><br>Unofficial fan tool. Not affiliated with Nexters or Hero Wars.</footer>
+<footer class="note">The item rates are approximations, not official prices — treat the “Including items” percentage as a guide. The “Emeralds only” percentage doesn't depend on any estimates.<br><br>Made by <a href="https://www.youtube.com/@irisfanclub" target="_blank" rel="noopener">Iris Fan Club</a>. If this tool helped, you can support the author: enter the creator code <b>IRISFC777</b> at checkout on Hero Wars Hub. The price stays the same for you, and the author earns a small reward from purchases made with the code.<br><br>Unofficial fan tool. Not affiliated with Nexters or Hero Wars.</footer>
 </div>
 
 <button type="button" id="mini-bar" aria-label="Jump to the verdict in Step 3">
@@ -503,9 +503,9 @@ footer.note { margin-top: 20px; font-size: 12.5px; color: var(--ink-faint); line
 
 var BASELINE_DEFAULTS = { USD: "0.76", JPY: "511", EUR: "0.68" };
 var BASELINE_NOTES = {
-  USD: "USD baseline uses ×4 SALE prices (per HW Simulator, incl. VIP bonus) — verdicts will look strict. If you buy emeralds at regular prices, enter your own pack rate above.",
-  JPY: "Default basis: the Hero Wars Hub's best pack, ¥22,500 = 44,000 emeralds (¥511 per 1,000). If your shop shows a different best pack, replace it with your own.",
-  EUR: "EUR baseline uses ×4 SALE prices (per HW Simulator, incl. VIP bonus) — verdicts will look strict. If you buy emeralds at regular prices, enter your own pack rate above."
+  USD: "USD baseline uses ×4 SALE prices (incl. VIP bonus) — verdicts will look strict. If you buy emeralds at regular prices, enter your own pack rate above.",
+  JPY: "Default: ¥22,500 = 44,000 emeralds (¥511 per 1,000). If your shop shows a different best pack, replace it with your own.",
+  EUR: "EUR baseline uses ×4 SALE prices (incl. VIP bonus) — verdicts will look strict. If you buy emeralds at regular prices, enter your own pack rate above."
 };
 var SYMBOL = { USD: "$", JPY: "¥", EUR: "€" };
 
@@ -760,28 +760,12 @@ function buildRates() {
     perIn.setAttribute("aria-label", "Emeralds per item");
     perIn.addEventListener("input", function () { r.per = perIn.value; syncRateToItems(r); render(); });
 
-    var noteIn = document.createElement("textarea");
-    noteIn.className = "r-note"; noteIn.rows = 2;
-    noteIn.value = r.note || ""; noteIn.placeholder = "Basis / note";
-    noteIn.setAttribute("aria-label", "Basis or note");
-    noteIn.addEventListener("input", function () { r.note = noteIn.value; });
-
-    var noteWrap = document.createElement("div");
-    noteWrap.className = "r-note-wrap";
-    if (r.conf) {
-      var tag = document.createElement("span");
-      tag.className = "conf-tag" + (r.conf === "Shop price" ? " conf-shop" : r.conf === "Rough estimate" ? " conf-rough" : "");
-      tag.textContent = r.conf;
-      noteWrap.appendChild(tag);
-    }
-    noteWrap.appendChild(noteIn);
-
     var del = document.createElement("button");
     del.type = "button"; del.className = "row-del"; del.textContent = "×";
     del.setAttribute("aria-label", "Remove this rate");
     del.addEventListener("click", function () { state.rates.splice(idx, 1); buildRates(); render(); });
 
-    row.appendChild(nameIn); row.appendChild(perIn); row.appendChild(noteWrap); row.appendChild(del);
+    row.appendChild(nameIn); row.appendChild(perIn); row.appendChild(del);
     el.rates.appendChild(row);
   });
 }

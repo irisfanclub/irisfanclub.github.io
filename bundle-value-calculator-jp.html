@@ -289,7 +289,7 @@ font: inherit; font-size: 13.5px; font-weight: 700; border-radius: 999px; paddin
 .copied { font-size: 13px; color: var(--accent-strong); font-weight: 700; align-self: center; min-width: 5em;}
 
 /* 換算表 */
-.rates-head,.rate-row { display: grid; grid-template-columns: minmax(0,1fr) minmax(120px,.6fr) minmax(0,1.1fr) 40px; gap: 10px; align-items: center;}
+.rates-head,.rate-row { display: grid; grid-template-columns: minmax(0,1fr) minmax(120px,.6fr) 40px; gap: 10px; align-items: center;}
 .rates-head { font-size: 12px; font-weight: 700; color: var(--ink-faint); padding: 0 2px 6px;}
 .rates-head .h-num { text-align: right;}
 .rate-row { margin-bottom: 10px;}
@@ -305,7 +305,7 @@ padding: 6px 8px; min-height: 36px; width: 100%;
 }
 @media (max-width: 560px) {
 .rates-head { display: none;}
-.rate-row { grid-template-columns: minmax(0,1fr) 40px; grid-template-areas: "name del" "per per" "note note";
+.rate-row { grid-template-columns: minmax(0,1fr) 40px; grid-template-areas: "name del" "per per";
 border: 1px solid var(--line); border-radius: 8px; padding: 12px;}
 .rate-row .r-namecell { grid-area: name;}
 .rate-row .r-per { grid-area: per;}
@@ -416,16 +416,16 @@ footer.note { margin-top: 20px; font-size: 12.5px; color: var(--ink-faint);}
 
 <section class="card" aria-labelledby="h-rates">
 <h2 id="h-rates"><span class="step">換算表</span>アイテム換算表 <span class="custom-badge" id="custom-badge" hidden>カスタムレート</span></h2>
-<p class="hint">エメラルド以外のアイテムの「1個＝エメラルド何個分」です。中身の入力でこの名前を選ぶと、換算が自動で入ります。レートはここで書き換えられます。各レートには信頼度タグ（ショップ価格／推定／参考換算）が付いていて、初期値から変えると「カスタムレート」バッジが出ます。</p>
+<p class="hint">エメラルド以外のアイテムの「1個＝エメラルド何個分」です。中身の入力でこの名前を選ぶと、換算が自動で入ります。レートはここで書き換えられます。初期値から変えると「カスタムレート」バッジが出ます。</p>
 <div class="rates-head" aria-hidden="true">
-<span>アイテム名・信頼度</span><span class="h-num">1個＝エメラルド</span><span>換算の種類・メモ</span><span></span>
+<span>アイテム名</span><span class="h-num">1個＝エメラルド</span><span></span>
 </div>
 <div id="rates"></div>
 <div class="btn-row">
 <button type="button" class="btn" id="add-rate">＋ 換算表に行を追加</button>
 <button type="button" class="btn ghost" id="reset-rates">レートを初期値に戻す</button>
 </div>
-<div class="basis-note">登録済みレートの根拠：<b>ボトルドエナジー 1本＝300エメラルド</b>（ショップ価格。1本使うとエネルギー200個分を回復するアイテムなので、エネルギー行とは別に数えます）。<b>スキンストーン 1個＝1エメラルド</b>（大型スキンストーンチェスト150エメラルド＝150個／HW Simulator・高信頼）。<b>召喚スフィア 1個＝130エメラルド</b>（召喚サークル50回＝6,500エメラルド／HW Simulator・高信頼）。<b>ゴールド 1個＝0.000233エメラルド</b>（本人の資源ストア画面：15,000,000ゴールド＝3,500エメラルド。一番安いレートを採用＝100万ゴールド≈233エメラルド）。<b>エネルギー 1個＝0.78エメラルド</b>（本人の資源ストア画面：エネルギー10,000個＝¥4,000をHub基準¥0.511/エメラルドで換算）。<b>ルーンストーン 1個≈0.0595エメラルド</b>（グランドアリーナショップで2,100個＝GAコイン1,250枚、GAコイン1枚≈0.1エメラルドで接続。GAコインのレート自体に幅があるため<b>参考換算</b>として扱います）。<b>ルーンスフィア 1個≈0.543エメラルド</b>（バンドル逆算（Hubオファー『勇気のルーン』¥3,750：価格7,333エメラルド分 − エメラルド5,600 − ルーンストーン20,000×0.0595＝1,190 → 残り543 ÷ スフィア1,000個）・<b>推定</b>）。</div>
+
 </section>
 
 <details class="settings" id="settings">
@@ -485,7 +485,7 @@ footer.note { margin-top: 20px; font-size: 12.5px; color: var(--ink-faint);}
 <p id="verdict2-sub"></p>
 </div>
 </div>
-<p class="band-legend">判定バンド（慣例）：<b>大お得</b> 130%以上／<b>妥当</b> 100%以上／<b>欲しい人だけ</b> 85%以上／85%未満は<b>見送り</b>。推定・参考換算のレートだけで構成された合計では「大お得」を出さず、「欲しい人だけ」までに抑えます。</p>
+<p class="band-legend">判定バンド（慣例）：<b>大お得</b> 130%以上／<b>妥当</b> 100%以上／<b>欲しい人だけ</b> 85%以上／85%未満は<b>見送り</b>。アイテム換算だけに頼った合計では「大お得」を出さず、「欲しい人だけ」までに抑えます。</p>
 <table class="kv">
 <tr><th>エメラルドのみの合計</th><td id="r-total-em">—</td></tr>
 <tr><th>中身の合計（アイテム込み・エメラルド換算）</th><td id="r-total">—</td></tr>
@@ -520,15 +520,15 @@ footer.note { margin-top: 20px; font-size: 12.5px; color: var(--ink-faint);}
 <h2 id="h-faq">よくある質問</h2>
 <details class="qa">
 <summary>なぜ%（倍率）が2つあるの？</summary>
-<p>「エメラルドのみ」は、バンドルに入っているエメラルドそのものだけを数えた数字で、換算の前提に左右されない一番固い判定です。「アイテム込み」は、エメラルド以外のアイテムも換算表のレートでエメラルド換算して足した数字です。アイテムのレートには推定や参考換算も含まれるため、アイテム込みの数字は前提つきの目安として見てください。</p>
+<p>「エメラルドのみ」は、バンドルに入っているエメラルドそのものだけを数えた数字で、換算の前提に左右されない一番固い判定です。「アイテム込み」は、エメラルド以外のアイテムも換算表のレートでエメラルド換算して足した数字です。アイテムのレートは概算のため、アイテム込みの数字は前提つきの目安として見てください。</p>
 </details>
 <details class="qa">
 <summary>判定バンド（130%／100%／85%）の意味は？</summary>
-<p>通常パックと比べて、中身の価値が何%あるかで判定しています。130%以上＝大お得、100%以上＝妥当（通常パックと同等以上）、85%以上＝欲しい人だけ（少し割高でも、欲しいアイテムがあるなら）、85%未満＝見送り、が目安です。これらのバンドは慣例として使っている目安で、公式の基準ではありません。また、推定・参考換算のレートだけで構成された合計では、数字が大きく出過ぎないよう「大お得」を出さず「欲しい人だけ」までに抑えています。</p>
+<p>通常パックと比べて、中身の価値が何%あるかで判定しています。130%以上＝大お得、100%以上＝妥当（通常パックと同等以上）、85%以上＝欲しい人だけ（少し割高でも、欲しいアイテムがあるなら）、85%未満＝見送り、が目安です。これらのバンドは慣例として使っている目安で、公式の基準ではありません。また、アイテム換算だけに頼った合計では、数字が大きく出過ぎないよう「大お得」を出さず「欲しい人だけ」までに抑えています。</p>
 </details>
 <details class="qa">
 <summary>換算レートはどこから来たの？</summary>
-<p>レート・価格は2026年12月に確認したものです。各レートの根拠は換算表のメモと、その下の「登録済みレートの根拠」に書いてあります。信頼度タグは、ショップで実際に売られている価格から取った「ショップ価格」、実績データから割り出した「推定」、別アイテムを経由した概算の「参考換算」の3種類です。ショップの表示が変わったら、換算表と基準レートを直してください（換算表には「レートを初期値に戻す」ボタンもあります）。</p>
+<p>レート・価格は2026年12月に確認したものです。ショップの表示が変わったら、換算表と基準レートを直してください（換算表には「レートを初期値に戻す」ボタンもあります）。</p>
 </details>
 </section>
 
@@ -817,7 +817,7 @@ if (isFinite(s) && s > 0) t += s;
 return t;
 }
 function rowStatus(it) {
-// 行ごとの状態表示：数量の確認、未評価の明示、換算表レートの信頼度
+// 行ごとの状態表示：数量の確認、未評価の明示
 var msgs = [], warn = false;
 var q = num(it.qty), p = num(it.per);
 if (isFinite(q) && q >= 1000000) { msgs.push("個数が100万以上です。この数字で合ってますか？"); warn = true;}
@@ -825,7 +825,6 @@ if ((isFinite(q) && q < 0) || (isFinite(p) && p < 0)) { msgs.push("マイナス�
 if (it.name.trim() !== "" && isFinite(q) && q > 0 && !isEmerald(it.name)) {
 var r = matchRate(it.name);
 if (r) {
-if (r.conf && r.conf !== "shop") msgs.push("換算表レート：" + CONF_LABEL[r.conf]);
 } else if (isFinite(p) && p > 0) {
 msgs.push("換算表に未登録（手入力レートで計算）");
 } else {
@@ -850,28 +849,13 @@ nameIn.type = "text"; nameIn.className = "r-name";
 nameIn.value = r.name; nameIn.placeholder = "アイテム名";
 nameIn.setAttribute("aria-label", "換算表のアイテム名");
 nameIn.addEventListener("input", function () { r.name = nameIn.value; syncRateToItems(r); render(false);});
-var confSel = document.createElement("select");
-confSel.setAttribute("aria-label", "レートの信頼度");
-[["shop", "ショップ価格"], ["est", "推定"], ["ref", "参考換算"]].forEach(function (o) {
-var op = document.createElement("option");
-op.value = o[0]; op.textContent = o[1];
-confSel.appendChild(op);
-});
-confSel.value = r.conf || "est";
-confSel.addEventListener("change", function () { r.conf = confSel.value; render(false);});
-nameCell.appendChild(nameIn); nameCell.appendChild(confSel);
+nameCell.appendChild(nameIn);
 
 var perIn = document.createElement("input");
 perIn.type = "text"; perIn.className = "r-per"; perIn.inputMode = "decimal";
 perIn.value = r.per === ""? "": r.per;
 perIn.setAttribute("aria-label", "1個あたりのエメラルド換算");
 perIn.addEventListener("input", function () { r.per = perIn.value; syncRateToItems(r); render(false);});
-
-var noteIn = document.createElement("input");
-noteIn.type = "text"; noteIn.className = "r-note";
-noteIn.value = r.note || ""; noteIn.placeholder = "メモ（例：参考換算）";
-noteIn.setAttribute("aria-label", "換算の種類・メモ");
-noteIn.addEventListener("input", function () { r.note = noteIn.value; render(false);});
 
 var del = document.createElement("button");
 del.type = "button"; del.className = "row-del"; del.textContent = "×";
@@ -881,7 +865,7 @@ state.rates.splice(idx, 1);
 buildRates(); render(false);
 });
 
-row.appendChild(nameCell); row.appendChild(perIn); row.appendChild(noteIn); row.appendChild(del);
+row.appendChild(nameCell); row.appendChild(perIn); row.appendChild(del);
 el.rates.appendChild(row);
 });
 }
@@ -1177,13 +1161,13 @@ var vt2 = verdictText(ratio, total);
 el.verdict2.style.display = "";
 el.verdict2.querySelector(".v2-label").textContent = "アイテム込み（換算前提）・判定：" + ab2.band.label;
 el.verdict2Big.innerHTML = vt2.big;
-el.verdict2Sub.textContent = "換算アイテム " + fmtEm(convTotal) + "個分を換算表のレートで足した前提の数字です。" + (ab2.capped? "推定・参考換算のレートが中心のため、判定は「欲しい人だけ」までに抑えています。": "参考換算のアイテムが含まれる場合は概算になります。");
+el.verdict2Sub.textContent = "換算アイテム " + fmtEm(convTotal) + "個分を換算表のレートで足した前提の数字です。" + (ab2.capped? "アイテム換算が中心のため、判定は「欲しい人だけ」までに抑えています。": "換算アイテムが含まれる場合は概算になります。");
 }
 } else {
 var vtA = verdictText(ratio, total);
 el.verdictRank.textContent = "判定：" + ab.band.label + "（アイテム込み・換算前提）";
 el.verdictBig.innerHTML = vtA.big;
-el.verdictSub.textContent = vtA.sub + " ※エメラルド自体が入っていないため、換算表のレート前提の判定です。" + (ab.capped? "推定・参考換算のレートのみで構成された合計のため、判定は「欲しい人だけ」までに抑えています。": "");
+el.verdictSub.textContent = vtA.sub + " ※エメラルド自体が入っていないため、換算表のレート前提の判定です。" + (ab.capped? "アイテム換算のみで構成された合計のため、判定は「欲しい人だけ」までに抑えています。": "");
 }
 } else {
 el.verdict.className = "verdict none";
@@ -1301,7 +1285,7 @@ lines.push("通常パックと比べて 約" + (Math.round(ratio * 100) / 100) +
 } else {
 lines.push("通常パックとの比較：基準レート未入力のため未計算");
 }
-lines = lines.concat(usedRateNotes("jp"));
+
 lines.push("");
 lines.push("買う人は、Hero Wars Hubの購入画面でコード IRISFC777 を入れてもらえると助かります（値段は変わりません）。");
 } else {
@@ -1321,7 +1305,7 @@ lines.push("Vs. the regular pack: about " + (Math.round(ratio * 100) / 100) + "x
 } else {
 lines.push("Vs. the regular pack: not calculated (baseline rate missing)");
 }
-lines = lines.concat(usedRateNotes("en"));
+
 lines.push("");
 lines.push("If you grab it, entering code IRISFC777 at checkout in the Hero Wars Hub helps me out - the price stays the same for you.");
 }
