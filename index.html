@@ -457,7 +457,7 @@ en:{
   breakdownSeconds:function(real){return "Honest math: <b>"+real+"</b> — but with zero idle gaps, bought resources and all-out events, you'd be done before you could blink.";},
   finishAgeDone:"Already finished — there's nothing left to wait for.",
   noSent:"You don't have any Sentinels yet, so this stays at 0.",
-  summaryLine:function(h,l,o,age,q){return "Your answers: Hall Lv"+h+" · top Sentinel Lv"+l+" · other Sentinels Lv"+o.join("/")+" · age "+age+" · "+q+" build queue"+(q===1?"":"s");},
+  summaryLine:function(h,l,o,age,q,b,sp){return "Your answers: Hall Lv"+h+" · top Sentinel Lv"+l+" · other Sentinels Lv"+o.join("/")+" · age "+age+" · "+q+" build queue"+(q===1?"":"s")+" · buff +"+b+"% · speed-ups "+fmtInt(sp)+" min";},
   breakdownPlain:function(real){return "Honest math: <b>"+real+"</b> — no extra waiting piled on, so the headline is the real number.";},
   breakdownDone:"Honest math: <b>0 days</b> — nothing left to build, so the headline really is DONE!",
   overrideReincarnate:"See you in the next life.",
@@ -468,7 +468,7 @@ en:{
   scSmallCosmic:function(real,wood){return "Finishing age: beyond any calendar · Honest math: "+real+" · Wood needed: "+wood;},
   copyBtn:"Copy my result", copied:"Copied!",
   shareBtn:"Share", saveImgBtn:"Save card as image", savedImg:"Saved!",
-  copyLine:function(head){return head==="DONE!"?"Will You Finish Your Realm Before You Die? — Mine is DONE! How many years will your Realm take? https://irisfanclub.github.io/":"Will You Finish Your Realm Before You Die? — I got "+head+". How many years will your Realm take? https://irisfanclub.github.io/";},
+  copyLine:function(head,b,sp){var cond=(b>0||sp>0)?" (buff +"+b+"%, speed-ups "+fmtInt(sp)+" min)":""; return head==="DONE!"?"Will You Finish Your Realm Before You Die? — Mine is DONE!"+cond+" How many years will your Realm take? https://irisfanclub.github.io/":"Will You Finish Your Realm Before You Die? — I got "+head+"."+cond+" How many years will your Realm take? https://irisfanclub.github.io/";},
   seriousTitle:"The Serious Zone",
   seriousSub:"No corrections, no jokes — just the real ladder data.",
   remaining:"Time remaining", finishDate:"Finish date", tasksLeft:"Builds remaining",
@@ -484,6 +484,7 @@ en:{
   jokeIron:function(v){return fmtApprox(v)+(approxOne(v)?" Eiffel Tower":" Eiffel Towers")+" (joke conversion: 40 million iron = 1 tower)";},
   jokeEarth:"…that's on the scale of every resource buried in the Earth.",
   condNote:function(q,b,s){return "Conditions: "+q+" build queue(s), construction speed bonus +"+b+"%, and "+fmtInt(s)+" minutes of speed-ups (spent on the longest builds first). Resource income and event rewards are NOT counted here. The Hall path assumes you built exactly what each Hall level required — if you've built ahead, your real remainder is smaller. Sentinel Lv30 build times are estimates, extrapolated from the Lv25–29 growth rate (×1.45 per level, per the Lions Den Sentinels table).";},
+  halveNote:function(m,y){return "One more push: add "+m+" more minutes of speed-ups and the remaining time above drops to about "+y+".";},
   alreadyDone:"Already finished?!",
   secsHead:"a few seconds", secsCard:"a few seconds", doneCard:"DONE!",
   notStarted:"(not started)",
@@ -576,7 +577,7 @@ ja:{
   breakdownSeconds:function(real){return "真面目計算 <b>"+real+"</b> — でも空き時間ゼロ・資源は課金・イベント全開なら、目を離した隙に終わります。";},
   finishAgeDone:"もう終わってます。待つものは何も残っていません。",
   noSent:"まだセンチネルを持っていないので、0です。",
-  summaryLine:function(h,l,o,age,q){return "あなたの回答：ホールLv"+h+"・一番育っているセンチネルLv"+l+"・残りのセンチネルLv"+o.join("/")+"・"+age+"歳・建築キュー"+q+"つ";},
+  summaryLine:function(h,l,o,age,q,b,sp){return "あなたの回答：ホールLv"+h+"・一番育っているセンチネルLv"+l+"・残りのセンチネルLv"+o.join("/")+"・"+age+"歳・建築キュー"+q+"つ・バフ+"+b+"%・時短"+fmtInt(sp)+"分";},
   breakdownPlain:function(real){return "真面目計算 <b>"+real+"</b> — 補正がかからなかったので、トップも実際の数字そのままです。";},
   breakdownDone:"真面目計算 <b>0日</b> — 建てるものが残っていないので、トップは本当に「完走！」です。",
   overrideReincarnate:"来世でお会いしましょう。",
@@ -587,7 +588,7 @@ ja:{
   scSmallCosmic:function(real,wood){return "完走時：暦の彼方 ・ 真面目計算 "+real+" ・ 木材 "+wood;},
   copyBtn:"結果をコピー", copied:"コピーした！",
   shareBtn:"共有する", saveImgBtn:"カード画像を保存", savedImg:"保存した！",
-  copyLine:function(head){return "死ぬまでにRealm終わる？ 私は"+head+"でした。あなたのRealmは何年？ https://irisfanclub.github.io/";},
+  copyLine:function(head,b,sp){var cond=(b>0||sp>0)?"（バフ+"+b+"%・時短"+fmtInt(sp)+"分）":""; return "死ぬまでにRealm終わる？ 私は"+head+"でした"+cond+"。あなたのRealmは何年？ https://irisfanclub.github.io/";},
   seriousTitle:"真面目ゾーン",
   seriousSub:"補正なし・ネタなし。実データだけの計算です。",
   remaining:"残り時間", finishDate:"到達予定日", tasksLeft:"残りの建築件数",
@@ -603,6 +604,7 @@ ja:{
   jokeIron:function(v){return "エッフェル塔 "+fmtApprox(v)+"基分（ネタ換算：鉄4,000万＝1基）";},
   jokeEarth:"…もはや地球に埋蔵されてる資源すべて級です。",
   condNote:function(q,b,s){return "条件：建築キュー"+q+"つ、建築速度バフ +"+b+"%、時短アイテム "+fmtInt(s)+" 分（長い建築から使用）。資源収入とイベント報酬はここでは数えていません。ホール側は「各ホールレベルが要求する分だけちょうど建てた」前提です。先行して建てている分があれば、実際の残りはもっと少なくなります。センチネルLv30の時間は Lv25–29 の伸び率（1レベルごとに×1.45、Lions Den表の規則）からの推定です。";},
+  halveNote:function(m,y){return "もうひと押し：時短をあと "+m+" 分足すと、上の残り時間は約 "+y+" まで縮みます。";},
   alreadyDone:"完走済み？！",
   secsHead:"数秒", secsCard:"数秒", doneCard:"完走！",
   notStarted:"（未着手）",
@@ -695,7 +697,7 @@ de:{
   breakdownSeconds:function(real){return "Ehrliche Rechnung: <b>"+real+"</b> — aber mit null Leerlauf, gekauften Ressourcen und Vollgas bei den Events bist du fertig, bevor du blinzeln kannst.";},
   finishAgeDone:"Schon fertig — es gibt nichts mehr, worauf du warten müsstest.",
   noSent:"Du hast noch keine Wächter, also bleibt das bei 0.",
-  summaryLine:function(h,l,o,age,q){return "Deine Antworten: Halle Lv"+h+" · höchster Wächter Lv"+l+" · übrige Wächter Lv"+o.join("/")+" · "+age+" Jahre · "+q+" Bau-Warteschlange"+(q===1?"":"n");},
+  summaryLine:function(h,l,o,age,q,b,sp){return "Deine Antworten: Halle Lv"+h+" · höchster Wächter Lv"+l+" · übrige Wächter Lv"+o.join("/")+" · "+age+" Jahre · "+q+" Bau-Warteschlange"+(q===1?"":"n")+" · Buff +"+b+" % · Speed-ups "+fmtInt(sp)+" Min.";},
   breakdownPlain:function(real){return "Ehrliche Rechnung: <b>"+real+"</b> — keine extra Wartezeit obendrauf, also ist die Schlagzeile die echte Zahl.";},
   breakdownDone:"Ehrliche Rechnung: <b>0 Tage</b> — es gibt nichts mehr zu bauen, also heißt die Schlagzeile wirklich FERTIG!",
   overrideReincarnate:"Wir sehen uns im nächsten Leben.",
@@ -706,7 +708,7 @@ de:{
   scSmallCosmic:function(real,wood){return "Alter bei Fertigstellung: jenseits aller Kalender · Ehrliche Rechnung: "+real+" · Benötigtes Holz: "+wood;},
   copyBtn:"Mein Ergebnis kopieren", copied:"Kopiert!",
   shareBtn:"Teilen", saveImgBtn:"Karte als Bild speichern", savedImg:"Gespeichert!",
-  copyLine:function(head){return head==="FERTIG!"?"Wirst du dein Realm vor deinem Tod fertigstellen? — Ich habe es geschafft: FERTIG! Wie viele Jahre braucht dein Realm? https://irisfanclub.github.io/":"Wirst du dein Realm vor deinem Tod fertigstellen? — Bei mir waren es "+head+". Wie viele Jahre braucht dein Realm? https://irisfanclub.github.io/";},
+  copyLine:function(head,b,sp){var cond=(b>0||sp>0)?" (Buff +"+b+" %, Speed-ups "+fmtInt(sp)+" Min.)":""; return head==="FERTIG!"?"Wirst du dein Realm vor deinem Tod fertigstellen? — Ich habe es geschafft: FERTIG!"+cond+" Wie viele Jahre braucht dein Realm? https://irisfanclub.github.io/":"Wirst du dein Realm vor deinem Tod fertigstellen? — Bei mir waren es "+head+"."+cond+" Wie viele Jahre braucht dein Realm? https://irisfanclub.github.io/";},
   seriousTitle:"Die ernste Zone",
   seriousSub:"Keine Korrekturen, keine Witze — nur echte Fortschrittsdaten.",
   remaining:"Verbleibende Zeit", finishDate:"Fertigstellungsdatum", tasksLeft:"Verbleibende Bauten",
@@ -722,6 +724,7 @@ de:{
   jokeIron:function(v){return fmtApprox(v)+(approxOne(v)?" Eiffelturm":" Eiffeltürme")+" (Scherz-Umrechnung: 40 Mio. Eisen = 1 Turm)";},
   jokeEarth:"…das ist in der Größenordnung aller auf der Erde vergrabenen Ressourcen.",
   condNote:function(q,b,s){return "Bedingungen: "+q+" Bau-Warteschlange(n), Baugeschwindigkeits-Bonus +"+b+" % und "+fmtInt(s)+" Minuten Beschleunigungs-Items (zuerst für die längsten Bauten). Ressourceneinnahmen und Event-Belohnungen sind hier NICHT eingerechnet. Der Hallen-Weg geht davon aus, dass du exakt das gebaut hast, was jedes Hallen-Level verlangte — wenn du im Voraus gebaut hast, ist dein echter Rest kleiner. Die Bauzeiten für Wächter Lv30 sind Schätzungen, extrapoliert aus der Wachstumsrate Lv25–29 (×1,45 pro Level, laut Lions-Den-Tabelle).";},
+  halveNote:function(m,y){return "Noch ein Schub: Mit "+m+" weiteren Minuten Beschleunigung sinkt die Restzeit oben auf etwa "+y+".";},
   alreadyDone:"Schon fertig?!",
   secsHead:"ein paar Sekunden", secsCard:"ein paar Sekunden", doneCard:"FERTIG!",
   notStarted:"(nicht begonnen)",
@@ -814,7 +817,7 @@ ru:{
   breakdownSeconds:function(real){return "Честный расчёт: <b>"+real+"</b> — но с нулём простоя, купленными ресурсами и событиями на полную ты закончишь, не успев моргнуть.";},
   finishAgeDone:"Уже закончено — ждать больше нечего.",
   noSent:"У тебя пока нет ни одного Стража, поэтому здесь 0.",
-  summaryLine:function(h,l,o,age,q){return "Твои ответы: Зал ур."+h+" · главный Страж ур."+l+" · остальные Стражи ур."+o.join("/")+" · возраст "+age+" · строительных очередей: "+q;},
+  summaryLine:function(h,l,o,age,q,b,sp){return "Твои ответы: Зал ур."+h+" · главный Страж ур."+l+" · остальные Стражи ур."+o.join("/")+" · возраст "+age+" · строительных очередей: "+q+" · бонус +"+b+"% · ускорители "+fmtInt(sp)+" мин";},
   breakdownPlain:function(real){return "Честный расчёт: <b>"+real+"</b> — без дополнительного ожидания сверху, поэтому итог — это реальное число.";},
   breakdownDone:"Честный расчёт: <b>0 дней</b> — строить больше нечего, поэтому итог и правда ГОТОВО!",
   overrideReincarnate:"Увидимся в следующей жизни.",
@@ -825,7 +828,7 @@ ru:{
   scSmallCosmic:function(real,wood){return "Возраст при завершении: за пределами календаря · Честный расчёт: "+real+" · Нужно дерева: "+wood;},
   copyBtn:"Скопировать мой результат", copied:"Скопировано!",
   shareBtn:"Поделиться", saveImgBtn:"Сохранить карточку картинкой", savedImg:"Сохранено!",
-  copyLine:function(head){return head==="ГОТОВО!"?"Успеешь ли ты завершить своё Королевство до смерти? — У меня уже всё ГОТОВО! А сколько лет нужно твоему Королевству? https://irisfanclub.github.io/":"Успеешь ли ты завершить своё Королевство до смерти? — У меня вышло "+head+". А сколько лет нужно твоему Королевству? https://irisfanclub.github.io/";},
+  copyLine:function(head,b,sp){var cond=(b>0||sp>0)?" (бонус +"+b+"%, ускорители "+fmtInt(sp)+" мин)":""; return head==="ГОТОВО!"?"Успеешь ли ты завершить своё Королевство до смерти? — У меня уже всё ГОТОВО!"+cond+" А сколько лет нужно твоему Королевству? https://irisfanclub.github.io/":"Успеешь ли ты завершить своё Королевство до смерти? — У меня вышло "+head+"."+cond+" А сколько лет нужно твоему Королевству? https://irisfanclub.github.io/";},
   seriousTitle:"Точный расчёт",
   seriousSub:"Без поправок, без шуток — только реальные данные прогресса.",
   remaining:"Осталось времени", finishDate:"Дата завершения", tasksLeft:"Осталось построек",
@@ -841,6 +844,7 @@ ru:{
   jokeIron:function(v){var c=ruJokeCat(v);return fmtApprox(v)+(c==="one"?" Эйфелева башня":c==="few"?" Эйфелевы башни":c==="frac"?" Эйфелевой башни":" Эйфелевых башен")+" (шуточный пересчёт: 40 млн железа = 1 башня)";},
   jokeEarth:"…это уже масштаб всех ресурсов, зарытых в Земле.",
   condNote:function(q,b,s){return "Условия: строительных очередей — "+q+", бонус к скорости строительства +"+b+"% и "+fmtInt(s)+" минут ускорителей (сначала на самые долгие постройки). Доход ресурсов и награды событий здесь НЕ учитываются. Путь Зала предполагает, что было построено ровно то, что требовал каждый уровень Зала — если строительство шло с опережением, реальный остаток меньше. Время строительства Стражей ур.30 — оценки, экстраполированные из темпа роста ур.25–29 (×1,45 за уровень, по таблице Lions Den).";},
+  halveNote:function(m,y){return "Ещё рывок: добавь ещё "+m+" минут ускорителей — и оставшееся время выше сократится примерно до "+y+".";},
   alreadyDone:"Уже закончено?!",
   secsHead:"несколько секунд", secsCard:"несколько секунд", doneCard:"ГОТОВО!",
   notStarted:"(не начато)",
@@ -982,6 +986,18 @@ function seriousCalc(a){
     if(m.base===-3||m.base===-2||(m.base>=0&&TASKS[m.base][0]===187))sentWork+=d; else hallWork+=d;
   });
   return {days:days, miles:miles, n:set.dur.length, hallWork:hallWork, sentWork:sentWork};
+}
+/* Extra speed-up minutes needed to cut the remaining serious time in
+   half (binary search on seriousCalc; returns 0 when already instant). */
+function minutesToHalve(a, curDays){
+  if(!(curDays>0))return 0;
+  var target=curDays/2;
+  var test=function(m){ var c=JSON.parse(JSON.stringify(a)); c.speedup=(c.speedup||0)+m; return seriousCalc(c).days; };
+  var hi=1;
+  while(test(hi)>target){ hi*=2; if(hi>3e9)return 0; }
+  var lo=0;
+  while(hi-lo>1){ var mid=(lo+hi)>>1; if(test(mid)<=target)hi=mid; else lo=mid; }
+  return hi;
 }
 /* sentinel resource cumulative (B), band anchors with x1.45 interpolation */
 var SENT_ANCHORS=[[0,0],[10,0.051],[15,0.201],[20,0.763],[25,3.273],[30,18.573]];
@@ -1166,6 +1182,21 @@ function bdSeg(label, valHTML){
 /* ============ quiz flow ============ */
 var answers={hall:15, sents:[10,5,5,5,5,5], age:30, queues:null, bonus:0, events:null, login:null, resource:null, speedup:0};
 var keys=["hall","sents","age","queues","events","login","resource","bonus","speedup"];
+function saveAnswers(){ try{ localStorage.setItem("realmFinishAnswers", JSON.stringify(answers)); }catch(e){} }
+try{ var __sv=JSON.parse(localStorage.getItem("realmFinishAnswers")||"null");
+  if(__sv&&typeof __sv==="object"){
+    var __ok=function(v){return typeof v==="number"&&isFinite(v);}, __cl=function(v,lo,hi){return Math.max(lo,Math.min(hi,Math.round(v)));};
+    if(__ok(__sv.hall))answers.hall=__cl(__sv.hall,0,30);
+    if(Array.isArray(__sv.sents)&&__sv.sents.length===6)answers.sents=__sv.sents.map(function(v){return __ok(v)?__cl(v,0,30):5;});
+    if(__ok(__sv.age))answers.age=__cl(__sv.age,1,120);
+    if(__sv.queues===1||__sv.queues===2)answers.queues=__sv.queues;
+    if(__ok(__sv.bonus))answers.bonus=__cl(__sv.bonus,0,300);
+    if(__ok(__sv.speedup))answers.speedup=Math.max(0,Math.round(__sv.speedup));
+    if(["none","daily","grind","life"].indexOf(__sv.events)>=0)answers.events=__sv.events;
+    if(["live","daily","wk34","wk12","casual","bon","reincarnate"].indexOf(__sv.login)>=0)answers.login=__sv.login;
+    if(["hard","normal","behind","buy"].indexOf(__sv.resource)>=0)answers.resource=__sv.resource;
+  }
+}catch(e){}
 var step=0;
 var $=function(id){return document.getElementById(id);};
 
@@ -1292,6 +1323,7 @@ function updateNext(){
   if(q.type==="age")ok=answers.age>=1&&answers.age<=120;
   if(q.type==="num")ok=(typeof answers[key]==="number"&&answers[key]>=q.min&&(q.max<0||answers[key]<=q.max));
   $("nextBtn").disabled=!ok;
+  saveAnswers();
 }
 $("backBtn").addEventListener("click",function(){ clearTimeout(window.__advT); if(step>0){step--; renderQ();} });
 $("nextBtn").addEventListener("click",function(){ clearTimeout(window.__advT); if(step<keys.length-1){step++; renderQ();} else showResult(); });
@@ -1679,7 +1711,9 @@ function showResult(keepScroll){
   $("scSmall").textContent=(!doneAll&&(tier==="cosmic"||headYears>100000))?t.scSmallCosmic(fmtYMD(DZ), fmtB(resZ.wood)):t.scSmall(fmtInt(Math.floor(finishAge)), fmtYMD(DZ), fmtB(resZ.wood));
   $("scFoot").innerHTML=t.creator;
   var plainHead=doneAll?t.doneCard:(tier==="seconds"?t.secsHead:(tier==="cosmic"?fmtYears(headYears):fmtDaysShort(headDays)));
-  window.__copyText=t.copyLine(plainHead);
+  window.__copyText=t.copyLine(plainHead, a.bonus, a.speedup||0);
+  var halveTxt="";
+  if(DZ>0.5){ var hm=minutesToHalve(ss.a, DZ); if(hm>0){ var ha=JSON.parse(JSON.stringify(ss.a)); ha.speedup=(ha.speedup||0)+hm; halveTxt=t.halveNote(fmtInt(hm), fmtYMD(seriousCalc(ha).days)); } }
   /* serious zone — every number below comes from serZ/resZ (the clamped
      legal state); for legal inputs those equal ser/res exactly. */
   var finDate=new Date(now.getTime()+DZ*86400000);
@@ -1696,7 +1730,7 @@ function showResult(keepScroll){
     return '<div class="resrow"><span class="rn">'+t.res[r[0]]+'</span><span class="rv">'+fmtB(r[1])+'</span><span class="rj">'+r[2]+'</span></div>';
   }).join("");
   $("serious").innerHTML=
-    "<h2>"+t.seriousTitle+"</h2><p class='qhint'>"+t.seriousSub+"</p><p class='note' style='margin-top:0;font-weight:800'>"+t.summaryLine(a.hall,lo0.lead,lo0.others,a.age,a.queues)+"</p><p class='note' style='margin-top:0'>"+t.detailNote+"</p>"+
+    "<h2>"+t.seriousTitle+"</h2><p class='qhint'>"+t.seriousSub+"</p><p class='note' style='margin-top:0;font-weight:800'>"+t.summaryLine(a.hall,lo0.lead,lo0.others,a.age,a.queues,a.bonus,a.speedup||0)+"</p><p class='note' style='margin-top:0'>"+t.detailNote+"</p>"+
     (ss.clamped?"<p class='note' style='margin-top:0;color:var(--accent);font-weight:800'>"+t.seriousClamp(ss.rawLead,ss.need,a.hall,ss.clead)+"</p>":"")+
     "<div class='lead'>"+t.remaining+(lang==="ja"?"： ":": ")+fmtYMD(DZ)+"</div>"+
     "<div class='grid2'>"+
@@ -1708,6 +1742,7 @@ function showResult(keepScroll){
     "<p class='note'>"+t.workNote+"</p>"+
     "<h2 style='margin-top:20px'>"+t.milesTitle+"</h2><table class='miles'>"+mileRows+"</table>"+
     "<h2 style='margin-top:20px'>"+t.resTitle+"</h2>"+resRows+
+    (halveTxt?"<p class='note' style='font-weight:800'>"+halveTxt+"</p>":"")+
     "<p class='note'>"+t.condNote(a.queues, a.bonus, a.speedup||0)+"</p>";
   /* presentation layer: remember the exact final values — the count-up
      below is pure theatre and always lands on these strings. */
