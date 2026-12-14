@@ -994,9 +994,9 @@ function minutesToHalve(a, curDays){
   var target=curDays/2;
   var test=function(m){ var c=JSON.parse(JSON.stringify(a)); c.speedup=(c.speedup||0)+m; return seriousCalc(c).days; };
   var hi=1;
-  while(test(hi)>target){ hi*=2; if(hi>3e9)return 0; }
+  while(test(hi)>target){ hi*=2; if(hi>1e9)return 0; }
   var lo=0;
-  while(hi-lo>1){ var mid=(lo+hi)>>1; if(test(mid)<=target)hi=mid; else lo=mid; }
+  while(hi-lo>1){ var mid=Math.floor((lo+hi)/2); if(test(mid)<=target)hi=mid; else lo=mid; }
   return hi;
 }
 /* sentinel resource cumulative (B), band anchors with x1.45 interpolation */
