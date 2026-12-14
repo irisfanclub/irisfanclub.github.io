@@ -407,7 +407,9 @@ en:{
       {v:"hard", t:"Farming hard", s:"The fields never rest"},
       {v:"normal", t:"Normal pace"},
       {v:"behind", t:"Can't keep up at all"},
-      {v:"buy", t:"I just buy them", joke:true}]}
+      {v:"buy", t:"I just buy them", joke:true}]},
+    {t:"How much construction speed bonus do you have?", h:"Add up all your construction speed buffs, in %. Every build time is divided by this bonus.", type:"num", unit:"%", min:0, max:300},
+    {t:"How many minutes of speed-ups will you use?", h:"The total minutes of speed-up items you will spend on what is left. They go to the longest builds first. Zero is fine.", type:"num", unit:"min", min:0, max:-1}
   ],
   yes:"YES!", no:"NO.",
   verdictYes:"You'll make it.", verdictNo:"You won't make it.",
@@ -481,7 +483,7 @@ en:{
   jokeStone:function(v){return fmtApprox(v)+(approxOne(v)?" Great Pyramid of Giza":" Great Pyramids of Giza")+" (joke conversion: 6 billion stone = 1 pyramid)";},
   jokeIron:function(v){return fmtApprox(v)+(approxOne(v)?" Eiffel Tower":" Eiffel Towers")+" (joke conversion: 40 million iron = 1 tower)";},
   jokeEarth:"…that's on the scale of every resource buried in the Earth.",
-  condNote:function(q,b){return "Conditions: "+q+" build queue(s). Construction buffs are calculated at base speed (+0%) — if you have buffs stacked, you'll actually finish faster than this. Resource income and event rewards are NOT counted here. Speed-up items are not used either — this is the raw, no-speedup time. The Hall path assumes you built exactly what each Hall level required — if you've built ahead, your real remainder is smaller. Sentinel Lv30 build times are estimates, extrapolated from the Lv25–29 growth rate (×1.45 per level, per the Lions Den Sentinels table).";},
+  condNote:function(q,b,s){return "Conditions: "+q+" build queue(s), construction speed bonus +"+b+"%, and "+fmtInt(s)+" minutes of speed-ups (spent on the longest builds first). Resource income and event rewards are NOT counted here. The Hall path assumes you built exactly what each Hall level required — if you've built ahead, your real remainder is smaller. Sentinel Lv30 build times are estimates, extrapolated from the Lv25–29 growth rate (×1.45 per level, per the Lions Den Sentinels table).";},
   alreadyDone:"Already finished?!",
   secsHead:"a few seconds", secsCard:"a few seconds", doneCard:"DONE!",
   notStarted:"(not started)",
@@ -524,7 +526,9 @@ ja:{
       {v:"hard", t:"がっつり集めてる", s:"畑は休まない"},
       {v:"normal", t:"普通"},
       {v:"behind", t:"全然追いつかない"},
-      {v:"buy", t:"課金で買う", joke:true}]}
+      {v:"buy", t:"課金で買う", joke:true}]},
+    {t:"建築速度バフ、合計何%ある？", h:"持っている建築速度バフの合計を%で入れてください。全部の建築時間がそのぶん短くなります。", type:"num", unit:"%", min:0, max:300},
+    {t:"時短アイテム、合計何分使う？", h:"残りの建築に使う時短アイテムの合計を分で入れてください。長い建築から使っていきます。使わないなら0でOK。", type:"num", unit:"分", min:0, max:-1}
   ],
   yes:"終わる！", no:"終わらない。",
   verdictYes:"間に合います。", verdictNo:"間に合いません。",
@@ -598,7 +602,7 @@ ja:{
   jokeStone:function(v){return "ピラミッド "+fmtApprox(v)+"基分（ネタ換算：石材60億＝1基）";},
   jokeIron:function(v){return "エッフェル塔 "+fmtApprox(v)+"基分（ネタ換算：鉄4,000万＝1基）";},
   jokeEarth:"…もはや地球に埋蔵されてる資源すべて級です。",
-  condNote:function(q,b){return "条件：建築キュー"+q+"つ。建築バフは素の速度（+0%）で計算しています。バフを積んでいる人は実際はもっと早く終わります。資源収入とイベント報酬はここでは数えていません。時短アイテムも使わない前提の、素の時間です。ホール側は「各ホールレベルが要求する分だけちょうど建てた」前提です。先行して建てている分があれば、実際の残りはもっと少なくなります。センチネルLv30の時間は Lv25–29 の伸び率（1レベルごとに×1.45、Lions Den表の規則）からの推定です。";},
+  condNote:function(q,b,s){return "条件：建築キュー"+q+"つ、建築速度バフ +"+b+"%、時短アイテム "+fmtInt(s)+" 分（長い建築から使用）。資源収入とイベント報酬はここでは数えていません。ホール側は「各ホールレベルが要求する分だけちょうど建てた」前提です。先行して建てている分があれば、実際の残りはもっと少なくなります。センチネルLv30の時間は Lv25–29 の伸び率（1レベルごとに×1.45、Lions Den表の規則）からの推定です。";},
   alreadyDone:"完走済み？！",
   secsHead:"数秒", secsCard:"数秒", doneCard:"完走！",
   notStarted:"（未着手）",
@@ -641,7 +645,9 @@ de:{
       {v:"hard", t:"Ich farme hart", s:"Die Felder ruhen nie"},
       {v:"normal", t:"Normales Tempo"},
       {v:"behind", t:"Ich komme überhaupt nicht hinterher"},
-      {v:"buy", t:"Ich kaufe sie einfach", joke:true}]}
+      {v:"buy", t:"Ich kaufe sie einfach", joke:true}]},
+    {t:"Wie viel Baugeschwindigkeits-Bonus hast du insgesamt?", h:"Addiere alle deine Boni zur Baugeschwindigkeit, in %. Jede Bauzeit wird durch diesen Bonus geteilt.", type:"num", unit:"%", min:0, max:300},
+    {t:"Wie viele Minuten Beschleunigung setzt du ein?", h:"Die Gesamtminuten deiner Beschleunigungs-Items für den Rest. Sie gehen zuerst an die längsten Bauten. Null ist okay.", type:"num", unit:"Min.", min:0, max:-1}
   ],
   yes:"JA!", no:"NEIN.",
   verdictYes:"Du schaffst es.", verdictNo:"Du schaffst es nicht.",
@@ -715,7 +721,7 @@ de:{
   jokeStone:function(v){return fmtApprox(v)+(approxOne(v)?" Große Pyramide von Gizeh":" Große Pyramiden von Gizeh")+" (Scherz-Umrechnung: 6 Mrd. Stein = 1 Pyramide)";},
   jokeIron:function(v){return fmtApprox(v)+(approxOne(v)?" Eiffelturm":" Eiffeltürme")+" (Scherz-Umrechnung: 40 Mio. Eisen = 1 Turm)";},
   jokeEarth:"…das ist in der Größenordnung aller auf der Erde vergrabenen Ressourcen.",
-  condNote:function(q,b){return "Bedingungen: "+q+" Bau-Warteschlange(n). Bauboni sind mit Basisgeschwindigkeit (+0%) berechnet — wenn du Boni gestapelt hast, bist du in Wirklichkeit schneller fertig. Ressourceneinnahmen und Event-Belohnungen sind hier NICHT eingerechnet. Beschleunigungs-Items sind auch nicht eingerechnet — das ist die reine Zeit ohne Speed-ups. Der Hallen-Weg geht davon aus, dass du exakt das gebaut hast, was jedes Hallen-Level verlangte — wenn du im Voraus gebaut hast, ist dein echter Rest kleiner. Die Bauzeiten für Wächter Lv30 sind Schätzungen, extrapoliert aus der Wachstumsrate Lv25–29 (×1,45 pro Level, laut Lions-Den-Tabelle).";},
+  condNote:function(q,b,s){return "Bedingungen: "+q+" Bau-Warteschlange(n), Baugeschwindigkeits-Bonus +"+b+" % und "+fmtInt(s)+" Minuten Beschleunigungs-Items (zuerst für die längsten Bauten). Ressourceneinnahmen und Event-Belohnungen sind hier NICHT eingerechnet. Der Hallen-Weg geht davon aus, dass du exakt das gebaut hast, was jedes Hallen-Level verlangte — wenn du im Voraus gebaut hast, ist dein echter Rest kleiner. Die Bauzeiten für Wächter Lv30 sind Schätzungen, extrapoliert aus der Wachstumsrate Lv25–29 (×1,45 pro Level, laut Lions-Den-Tabelle).";},
   alreadyDone:"Schon fertig?!",
   secsHead:"ein paar Sekunden", secsCard:"ein paar Sekunden", doneCard:"FERTIG!",
   notStarted:"(nicht begonnen)",
@@ -758,7 +764,9 @@ ru:{
       {v:"hard", t:"Фармлю жёстко", s:"Поля никогда не отдыхают"},
       {v:"normal", t:"Обычный темп"},
       {v:"behind", t:"Совсем не успеваю"},
-      {v:"buy", t:"Я просто покупаю их", joke:true}]}
+      {v:"buy", t:"Я просто покупаю их", joke:true}]},
+    {t:"Какой у тебя суммарный бонус к скорости строительства?", h:"Сложи все свои бонусы к скорости строительства, в %. Каждое время строительства делится на этот бонус.", type:"num", unit:"%", min:0, max:300},
+    {t:"Сколько минут ускорителей ты потратишь?", h:"Суммарные минуты ускорителей на оставшиеся постройки. Сначала они идут на самые долгие стройки. Ноль — нормально.", type:"num", unit:"мин", min:0, max:-1}
   ],
   yes:"ДА!", no:"НЕТ.",
   verdictYes:"Ты успеешь.", verdictNo:"Ты не успеешь.",
@@ -832,7 +840,7 @@ ru:{
   jokeStone:function(v){var c=ruJokeCat(v);return fmtApprox(v)+(c==="one"?" Великая пирамида Гизы":c==="few"?" Великие пирамиды Гизы":c==="frac"?" Великой пирамиды Гизы":" Великих пирамид Гизы")+" (шуточный пересчёт: 6 млрд камня = 1 пирамида)";},
   jokeIron:function(v){var c=ruJokeCat(v);return fmtApprox(v)+(c==="one"?" Эйфелева башня":c==="few"?" Эйфелевы башни":c==="frac"?" Эйфелевой башни":" Эйфелевых башен")+" (шуточный пересчёт: 40 млн железа = 1 башня)";},
   jokeEarth:"…это уже масштаб всех ресурсов, зарытых в Земле.",
-  condNote:function(q,b){return "Условия: строительных очередей — "+q+". Бонусы к строительству рассчитаны на базовой скорости (+0%) — если у тебя есть бонусы, ты на самом деле закончишь быстрее. Доход ресурсов и награды событий здесь НЕ учитываются. Ускорители тоже не использованы — это чистое время без ускорений. Путь Зала предполагает, что было построено ровно то, что требовал каждый уровень Зала — если строительство шло с опережением, реальный остаток меньше. Время строительства Стражей ур.30 — оценки, экстраполированные из темпа роста ур.25–29 (×1,45 за уровень, по таблице Lions Den).";},
+  condNote:function(q,b,s){return "Условия: строительных очередей — "+q+", бонус к скорости строительства +"+b+"% и "+fmtInt(s)+" минут ускорителей (сначала на самые долгие постройки). Доход ресурсов и награды событий здесь НЕ учитываются. Путь Зала предполагает, что было построено ровно то, что требовал каждый уровень Зала — если строительство шло с опережением, реальный остаток меньше. Время строительства Стражей ур.30 — оценки, экстраполированные из темпа роста ур.25–29 (×1,45 за уровень, по таблице Lions Den).";},
   alreadyDone:"Уже закончено?!",
   secsHead:"несколько секунд", secsCard:"несколько секунд", doneCard:"ГОТОВО!",
   notStarted:"(не начато)",
@@ -949,7 +957,17 @@ function seriousCalc(a){
   var lo=leadOthers(a.sents);
   var set=buildTaskSet(a.hall, lo.lead, lo.others);
   var divisor=1+a.bonus/100;
-  var res=schedule(set, a.queues, divisor);
+  /* Effective durations: the buff divides first, then the player's
+     speed-up minutes cut the longest remaining builds first — the order
+     the game applies them. Scheduling runs on the effective durations. */
+  var ed=set.dur.map(function(d){return d/divisor;});
+  var spLeft=(a.speedup||0)*60;
+  if(spLeft>0){
+    var order=ed.map(function(d,i){return i;}).sort(function(x,y){return ed[y]-ed[x];});
+    for(var oi=0;oi<order.length&&spLeft>0;oi++){ var ix=order[oi]; var cut=Math.min(ed[ix],spLeft); ed[ix]-=cut; spLeft-=cut; }
+  }
+  var effSet={dur:ed, pr:set.pr, meta:set.meta, hallNew:set.hallNew, lead30Idx:set.lead30Idx};
+  var res=schedule(effSet, a.queues, 1);
   var days=res.makespan/86400;
   var miles={};
   [26,28,30].forEach(function(l){
@@ -957,10 +975,10 @@ function seriousCalc(a){
     else if(set.hallNew[l]!==undefined)miles[l]=res.finish[set.hallNew[l]]/86400;
     else miles[l]=days;
   });
-  // work sums (serial days, speed-adjusted)
+  // work sums (serial days, buff- and speedup-adjusted)
   var hallWork=0, sentWork=0;
   set.meta.forEach(function(m,i){
-    var d=set.dur[i]/divisor/86400;
+    var d=ed[i]/86400;
     if(m.base===-3||m.base===-2||(m.base>=0&&TASKS[m.base][0]===187))sentWork+=d; else hallWork+=d;
   });
   return {days:days, miles:miles, n:set.dur.length, hallWork:hallWork, sentWork:sentWork};
@@ -1018,7 +1036,7 @@ function seriousState(a){
   if(rawLead<=cap)return {a:a, clamped:false, need:0, rawLead:rawLead, clead:rawLead};
   var cs=a.sents.map(function(v){return Math.min(v,cap);});
   var clead=Math.max.apply(null,cs);
-  return {a:{hall:a.hall, sents:cs, queues:a.queues, bonus:a.bonus},
+  return {a:{hall:a.hall, sents:cs, queues:a.queues, bonus:a.bonus, speedup:(a.speedup||0)},
           clamped:true, need:(rawLead<=10)?10:rawLead, rawLead:rawLead, clead:clead};
 }
 
@@ -1146,8 +1164,8 @@ function bdSeg(label, valHTML){
 }
 
 /* ============ quiz flow ============ */
-var answers={hall:15, sents:[10,5,5,5,5,5], age:30, queues:null, bonus:0, events:null, login:null, resource:null};
-var keys=["hall","sents","age","queues","events","login","resource"];
+var answers={hall:15, sents:[10,5,5,5,5,5], age:30, queues:null, bonus:0, events:null, login:null, resource:null, speedup:0};
+var keys=["hall","sents","age","queues","events","login","resource","bonus","speedup"];
 var step=0;
 var $=function(id){return document.getElementById(id);};
 
@@ -1212,6 +1230,8 @@ function renderQ(){
     });
   } else if(q.type==="age"){
     html+='<input class="ageinput" type="text" inputmode="numeric" autocomplete="off" value="'+answers.age+'" id="agein"><p class="qhint" id="agewarn" style="display:none;color:var(--accent);font-weight:800;text-align:center"></p>';
+  } else if(q.type==="num"){
+    html+='<div style="display:flex;align-items:center;justify-content:center;gap:10px"><input class="ageinput" type="text" inputmode="numeric" autocomplete="off" value="'+answers[key]+'" id="numin"><span style="font-weight:800;font-size:22px">'+q.unit+'</span></div>';
   } else {
     html+='<div class="opts">';
     q.opts.forEach(function(o,i){
@@ -1256,6 +1276,9 @@ function renderQ(){
     $("agein").addEventListener("input",function(e){ var s=e.target.value.replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0);}); if(s!==e.target.value)e.target.value=s; answers.age=/^\d+$/.test(s)?parseInt(s,10):0; updateNext(); syncAgeWarn(); });
     syncAgeWarn();
   }
+  if(q.type==="num"){
+    $("numin").addEventListener("input",function(e){ var str=e.target.value.replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0);}).replace(/[^\d]/g,""); var v=str===""?0:parseInt(str,10); if(q.max>=0&&v>q.max)v=q.max; if(v<q.min)v=q.min; if(str!==""&&String(v)!==str)e.target.value=v; answers[key]=v; updateNext(); });
+  }
   if(q.type==="opts"){
     $("qcard").querySelectorAll(".opt").forEach(function(btn){
       btn.addEventListener("click",function(){ answers[key]=q.opts[parseInt(btn.dataset.i,10)].v; renderQ(); clearTimeout(window.__advT); window.__advT=setTimeout(function(){ if($("result").style.display==="block")return; if(step<keys.length-1){step++; renderQ();} else showResult(); },320); });
@@ -1267,11 +1290,12 @@ function updateNext(){
   var key=keys[step], q=T().questions[step], ok=true;
   if(q.type==="opts")ok=answers[key]!==null&&answers[key]!==undefined;
   if(q.type==="age")ok=answers.age>=1&&answers.age<=120;
+  if(q.type==="num")ok=(typeof answers[key]==="number"&&answers[key]>=q.min&&(q.max<0||answers[key]<=q.max));
   $("nextBtn").disabled=!ok;
 }
 $("backBtn").addEventListener("click",function(){ clearTimeout(window.__advT); if(step>0){step--; renderQ();} });
 $("nextBtn").addEventListener("click",function(){ clearTimeout(window.__advT); if(step<keys.length-1){step++; renderQ();} else showResult(); });
-$("againBtn").addEventListener("click",function(){ cancelReveal(); stopFx(); answers={hall:15, sents:[10,5,5,5,5,5], age:30, queues:null, bonus:0, events:null, login:null, resource:null}; step=0; $("result").style.display="none"; $("quiz").style.display=""; $("mascot").classList.remove("hidden"); renderQ(); window.scrollTo({top:0,behavior:"smooth"}); });
+$("againBtn").addEventListener("click",function(){ cancelReveal(); stopFx(); answers={hall:15, sents:[10,5,5,5,5,5], age:30, queues:null, bonus:0, events:null, login:null, resource:null, speedup:0}; step=0; $("result").style.display="none"; $("quiz").style.display=""; $("mascot").classList.remove("hidden"); renderQ(); window.scrollTo({top:0,behavior:"smooth"}); });
 function fallbackCopy(txt){ var ta=document.createElement("textarea"); ta.value=txt; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy");}catch(e){} document.body.removeChild(ta); }
 $("copyBtn").addEventListener("click",function(){ var txt=window.__copyText||""; var btn=$("copyBtn"); var done=function(){ btn.textContent=T().copied; setTimeout(function(){ btn.textContent=T().copyBtn; },1600); }; if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done,function(){ fallbackCopy(txt); done(); }); } else { fallbackCopy(txt); done(); } });
 /* ============ share (Web Share API) & share-card PNG save ============
@@ -1684,7 +1708,7 @@ function showResult(keepScroll){
     "<p class='note'>"+t.workNote+"</p>"+
     "<h2 style='margin-top:20px'>"+t.milesTitle+"</h2><table class='miles'>"+mileRows+"</table>"+
     "<h2 style='margin-top:20px'>"+t.resTitle+"</h2>"+resRows+
-    "<p class='note'>"+t.condNote(a.queues, a.bonus)+"</p>";
+    "<p class='note'>"+t.condNote(a.queues, a.bonus, a.speedup||0)+"</p>";
   /* presentation layer: remember the exact final values — the count-up
      below is pure theatre and always lands on these strings. */
   window.__anim={headDays:headDays, headYears:headYears, tier:tier, doneAll:doneAll, age:a.age,
